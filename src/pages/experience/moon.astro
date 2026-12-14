@@ -1,0 +1,56 @@
+---
+// ORBITA · Experience / Moon Flyby · V2 (Figma 898:1020)
+import Experience from '../../components/Experience.astro';
+---
+<Experience
+  title="Moon Flyby"
+  hero={{
+    image: '/assets/nasa-w9sZL_hvNug-unsplash.jpg', overlay: 'gradient',
+    eyebrow: 'POSSIBLE ROUTE · MOON FLYBY', title: 'Six days around\nthe Moon.',
+    lead: 'A six-day flyby around the Moon.', status: 'POSSIBLE ROUTE',
+    caption: 'IMAGE: NASA · DATA IS ILLUSTRATIVE · NOT FINAL',
+  }}
+  facts={[
+    { label: 'DESTINATION', value: 'Moon flyby', note: 'No landing' },
+    { label: 'DURATION', value: '6 days', note: 'Launch to splashdown' },
+    { label: 'FARTHEST POINT', value: '~385,000 km', note: 'From Earth (example)' },
+    { label: 'CREW', value: '4 seats', note: 'Per flight (example)' },
+  ]}
+  flight={{
+    eyebrow: 'THE FLIGHT', title: 'Six days,\naround the Moon and back.',
+    description: 'Drag the line to fly it. Illustrative timing and data.',
+    src: '/prototypes/moon-flight/index.html', height: 924,
+  }}
+  cabin={{
+    eyebrow: 'YOUR CABIN', title: 'Home for six days.',
+    description: 'Illustrative concept. AI-generated images, not the final vehicle or interior.',
+    tiles: [
+      { src: '/assets/Gemini_Generated_Image_kw22kykw22kykw22.jpeg', eyebrow: 'THE VEHICLE', title: 'The crew capsule', text: 'Room for four, with a window for each.' },
+      { src: '/assets/moon/interior.png', eyebrow: 'YOUR SPACE', title: 'Four seats, one shared cabin.', text: 'Compact, and made for six days.' },
+    ],
+  }}
+  path={{
+    eyebrow: 'YOUR PATH', title: 'From sign-up\nto liftoff.',
+    description: 'Illustrative steps. ORBIT handles each one with you.',
+    steps: [
+      { title: 'Choose your flight', text: 'Pick the trip and the date.' },
+      { title: 'Complete your profile', text: 'Your details and documents.' },
+      { title: 'Medical and paperwork', text: 'Checks and approvals, tracked for you.' },
+      { title: 'Train on site', text: 'Learn the capsule and life on board.' },
+      { title: 'Fly', text: 'Six days you will remember.' },
+    ],
+  }}
+  people={{
+    eyebrow: 'PEOPLE WHO FLEW', title: 'Space changes\nthe people who go.',
+    description: 'Seeing our planet from above is something people carry home. Example images until we have real passengers and their permission.',
+    tiles: [
+      { src: '/assets/orbit/passenger-behind-window.png', eyebrow: 'EXAMPLE' },
+      { src: '/assets/orbit/passenger-glove-window.png', eyebrow: 'EXAMPLE' },
+      { src: '/assets/orbit/passengers-floating.png', eyebrow: 'EXAMPLE' },
+    ],
+  }}
+  next={{
+    eyebrow: 'NEXT STEP', title: 'Compare operators,\nor choose your flight.',
+    description: 'Compare operators side by side, or go straight to choosing your operator and date.',
+  }}
+/>

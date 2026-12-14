@@ -1,0 +1,164 @@
+---
+// ORBITA · Choose your flight · V2 (Figma 898:1448, with the Blue Origin 898:1605 and Rocket Lab 898:1762 states).
+// Selection lives in the URL (?op=&date=): nothing is stored.
+import Stage from '../layouts/Stage.astro';
+import AutoHeader from '../components/AutoHeader.astro';
+import AutoFooter from '../components/AutoFooter.astro';
+import { operators } from '../data/operators.js';
+const first = operators[0];
+---
+<Stage title="Choose your flight" height={1278} bg="#090909">
+  <AutoHeader back="/experience/earth-orbit" />
+  <main class="content">
+    <div class="choices">
+      <div class="heading">
+        <a class="t-link btn-link" href="/experience/earth-orbit">‹  BACK TO EARTH ORBIT</a>
+        <p class="t-eyebrow">COMPARE &amp; CHOOSE · EARTH ORBIT 01</p>
+        <h1 class="t-feature">Choose your flight.</h1>
+        <p class="t-body-m muted">Same experience, different operators. Pick who flies you and when.</p>
+      </div>
+
+      <section class="section">
+        <div class="title">
+          <h2 class="t-title">1 · Choose an operator</h2>
+          <p class="t-body-s">Operators and figures are examples. ORBITA books and follows your flight; the operator flies it.</p>
+        </div>
+        <div class="options">
+          {operators.map((o) => (
+            <div class="card op" data-op={o.id} role="radio" tabindex="0" aria-checked="false">
+              <div class="row"><span class="t-eyebrow">{o.tag}</span><img class="radio" src="/figma/radio-off.svg" alt="" width="14" height="14" /></div>
+              <div class="stack"><span class="t-card">{o.name}</span><span class="t-body-s">6-seat capsule · 10 min</span></div>
+              <div class="stack">
+                <span class="t-meta">TOTAL PRICE</span>
+                <span class="t-title">{o.price}</span>
+                <span class="t-caption">Flight, training and medical review</span>
+              </div>
+              <div class="divider"></div>
+              <div class="stack kd">
+                <div class="row"><span class="t-meta">NEXT DEPARTURE</span><span class="v">{o.dates[0].full}</span></div>
+                <div class="row"><span class="t-meta">SEATS LEFT</span><span class="v">{o.seatsLeft}</span></div>
+                <div class="row"><span class="t-meta">FLIGHTS</span><span class="v">{o.flights}</span></div>
+                <div class="row"><span class="t-meta">YOU</span><span class="v soft">Eligible ✓</span></div>
+              </div>
+              <a class="t-link btn-link" href={`/operators?op=${o.id}`}>SEE DETAILS  +</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="title">
+          <h2 class="t-title">2 · Pick your departure</h2>
+          <p class="t-body-s">Dates for <span id="date-op">{first.name}</span>. They depend on its flight schedule and your medical approval.</p>
+        </div>
+        {operators.map((o) => (
+          <div class="options dates" data-dates={o.id} hidden={o !== first}>
+            {o.dates.map((d, i) => (
+              <div class="card date" data-date={i} role="radio" tabindex="0" aria-checked="false">
+                <div class="row"><span class="t-meta">{d.month}</span><img class="radio" src="/figma/radio-off.svg" alt="" width="14" height="14" /></div>
+                <span class="t-title">{d.day}</span>
+                <span class="t-body-s seats">{d.seats}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
+
+      <div class="action">
+        <a id="continue" class="btn-primary md" href="/profile">CONTINUE TO PROFILE</a>
+        <p class="t-body-s">This is not a reservation: no payment is collected at this stage.</p>
+      </div>
+    </div>
+
+    <aside class="summary">
+      <div class="stack" style="gap:6px">
+        <h2 class="t-title">Your flight</h2>
+        <p class="t-body-s">Earth Orbit 01 · Reference mission</p>
+      </div>
+      <div class="divider"></div>
+      <div class="stack" style="gap:14px">
+        <div class="row"><span class="t-meta">OPERATOR</span><span class="t-body-m" id="sum-op">{first.name}</span></div>
+        <div class="row"><span class="t-meta">DEPARTURE</span><span class="t-body-m" id="sum-date">{first.dates[0].full}</span></div>
+        <div class="row"><span class="t-meta">PASSENGER</span><span class="t-body-m">You</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="stack" style="gap:6px">
+        <span class="t-meta">ESTIMATED TOTAL</span>
+        <span class="t-feature" id="sum-price">{first.price}</span>
+        <p class="t-body-s">Refundable deposit of USD 10,000 when you book (example).</p>
+      </div>
+      <div class="stack" style="gap:10px">
+        <span class="t-card">Included</span>
+        <p class="t-body-s">• The flight, in a 6-seat capsule</p>
+        <p class="t-body-s">• Three days of training on site</p>
+        <p class="t-body-s">• Medical review and insurance</p>
+      </div>
+      <div class="note"><p class="t-body-s">Draft: operators, prices and dates are examples, not real offers.</p></div>
+      <a id="compare" class="t-link btn-link" href="/operators">COMPARE ALL DETAILS  →</a>
+    </aside>
+  </main>
+  <AutoFooter />
+</Stage>
+
+<script>
+  import { operators } from '../data/operators.js';
+
+  const params = new URLSearchParams(location.search);
+  let op = operators.find((o) => o.id === params.get('op')) ?? operators[0];
+  let date = Number(params.get('date')) || 0;
+
+  const mark = (el: Element, on: boolean) => {
+    el.classList.toggle('selected', on);
+    el.setAttribute('aria-checked', String(on));
+    el.querySelector('.radio')?.setAttribute('src', on ? '/figma/radio-on.svg' : '/figma/radio-off.svg');
+  };
+
+  function render() {
+    document.querySelectorAll('.op').forEach((c) => mark(c, (c as HTMLElement).dataset.op === op.id));
+    document.querySelectorAll<HTMLElement>('[data-dates]').forEach((g) => {
+      g.hidden = g.dataset.dates !== op.id;
+      g.querySelectorAll<HTMLElement>('.date').forEach((d) => mark(d, !g.hidden && Number(d.dataset.date) === date));
+    });
+    document.getElementById('date-op')!.textContent = op.name;
+    document.getElementById('sum-op')!.textContent = op.name;
+    document.getElementById('sum-date')!.textContent = op.dates[date].full;
+    document.getElementById('sum-price')!.textContent = op.price;
+    (document.getElementById('continue') as HTMLAnchorElement).href = `/profile?op=${op.id}&date=${date}`;
+    (document.getElementById('compare') as HTMLAnchorElement).href = `/operators?op=${op.id}`;
+    history.replaceState(null, '', `?op=${op.id}&date=${date}`);
+  }
+
+  const onPick = (sel: string, pick: (el: HTMLElement) => void) =>
+    document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+      el.addEventListener('click', (e) => { if (!(e.target as Element).closest('a')) { pick(el); render(); } });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el); render(); } });
+    });
+
+  onPick('.op', (el) => { op = operators.find((o) => o.id === el.dataset.op)!; date = 0; });
+  onPick('.date', (el) => { date = Number(el.dataset.date); });
+  render();
+</script>
+
+<style>
+  .content { display: flex; gap: 64px; align-items: flex-start; padding: 56px 80px 80px; height: 1097px; }
+  .choices { display: flex; flex-direction: column; gap: 48px; width: 760px; }
+  .heading { display: flex; flex-direction: column; gap: 12px; }
+  .muted { color: var(--orbit-color-text-secondary); }
+  .section { display: flex; flex-direction: column; gap: 20px; }
+  .title { display: flex; flex-direction: column; gap: 8px; }
+  .options { display: flex; gap: 20px; }
+  .stack { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+  .row { display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+  .card { display: flex; flex-direction: column; background: var(--orbit-color-bg-alt); border: 1px solid var(--orbit-color-line); border-radius: var(--orbit-radius-2); cursor: pointer; transition: border-color .15s; }
+  .card:hover { border-color: #6a6a6a; }
+  .card.selected { background: #f5983b1f; border-color: var(--orbit-color-accent); }
+  .op { width: 240px; padding: 20px; gap: 16px; }
+  .kd { gap: 10px; }
+  .v { font-size: 14px; }
+  .soft { color: var(--orbit-color-accent-soft); }
+  .date { width: 175px; padding: 16px; gap: 8px; }
+  .date.selected .seats { color: var(--orbit-color-accent-soft); }
+  .action { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .summary { width: 456px; display: flex; flex-direction: column; gap: 24px; padding: 32px; background: var(--orbit-color-bg-alt); border: 1px solid var(--orbit-color-line); border-radius: var(--orbit-radius-2); }
+  .note { padding: 16px; background: var(--orbit-color-bg); border: 1px solid var(--orbit-color-line); border-radius: var(--orbit-radius-2); }
+</style>

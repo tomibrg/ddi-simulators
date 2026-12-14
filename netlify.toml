@@ -1,0 +1,4 @@
+# The site is now built with Astro; public/prototypes/* is still served at /prototypes/*.
+[build]
+  command = "bun run build"
+  publish = "dist"

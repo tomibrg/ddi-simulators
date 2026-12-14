@@ -1,0 +1,47 @@
+---
+// ORBITA · Funding · V2 (Figma 892:887): no route chosen yet.
+import FlowFrame from '../../components/FlowFrame.astro';
+import FundingOptions from '../../components/FundingOptions.astro';
+const costs = [
+  ['✓', 'Flight seat · from USD 55M'],
+  ['○', 'Preparation, operations & insurance · estimate'],
+  ['○', 'Taxes and local requirements · confirmed later'],
+];
+const notes = ['Refundable deposit · USD 150,000', 'Not the full ticket price', 'Final terms appear before any payment'];
+---
+<FlowFrame title="Choose your funding route" back="/eligibility/result">
+  <p class="f-eyebrow" style="left:0;top:36px">FUNDING &amp; PAYMENT</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Choose your funding route.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:720px">Select a route to see its requirements and payment process.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 3 OF 3</p>
+  <div class="progress"><i style="width:270px"></i></div>
+  <h2 class="abs f-h2" style="left:0;top:246px">Choose a funding route</h2>
+  <p class="f-sub" style="left:0;top:278px;width:620px">Your choice changes the information and actions required next.</p>
+  <FundingOptions />
+
+  <p class="f-label" style="left:0;top:492px">NEXT STEP</p>
+  <a class="field route" href="/funding/self-funded" style="left:0;top:514px">Select a funding route above</a>
+  <p class="f-hint" style="left:0;top:586px;width:340px">No financial details are requested until you choose a route.</p>
+
+  <div class="box side"></div>
+  <h2 class="abs f-side-title" style="left:856px;top:78px">Mission estimate</h2>
+  <p class="f-side-sub" style="left:856px;top:118px">Earth Orbit 01</p>
+  <p class="f-note" style="left:856px;top:142px;width:360px">Illustrative proposal · final quote after operator review</p>
+  <div class="abs" style="left:856px;top:178px;width:392px;height:1px;background:#424242"></div>
+  <p style="left:856px;top:210px;font-size:15px;font-weight:700;line-height:18px">Estimated mission cost</p>
+  {costs.map(([mark, t], i) => (
+    <>
+      <p style={`left:856px;top:${246 + i * 36}px;font-size:13px;font-weight:600;line-height:14px;color:${i === 0 ? 'var(--orbit-color-accent)' : 'var(--orbit-color-text-primary)'}`}>{mark}</p>
+      <p style={`left:884px;top:${244 + i * 36}px;width:280px;font-size:13px;line-height:16px`}>{t}</p>
+    </>
+  ))}
+  <p style="left:856px;top:374px;font-size:15px;font-weight:700;line-height:18px">Reservation deposit</p>
+  {notes.map((t, i) => <p style={`left:856px;top:${410 + i * 34}px;font-size:13px;line-height:16px;color:#a8a8a8`}>{t}</p>)}
+  <div class="box-dark" style="left:856px;top:514px;width:392px;height:64px"></div>
+  <p class="f-note" style="left:872px;top:532px;width:350px">Illustrative only. Pricing changes by route, operator and jurisdiction.</p>
+</FlowFrame>
+
+<style>
+  .route { display: flex; align-items: center; }
+  .route:hover { border-color: #6a6a6a; }
+</style>

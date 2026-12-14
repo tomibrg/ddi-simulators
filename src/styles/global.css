@@ -1,0 +1,112 @@
+/* ORBIT / Foundations (Figma variables) */
+:root {
+  --orbit-color-bg: #090909;
+  --orbit-color-bg-alt: #101010;
+  --orbit-color-ink: #050505;
+  --orbit-color-text-primary: #fff7ed;
+  --orbit-color-text-secondary: #ababab;
+  --orbit-color-accent: #f5983b;
+  --orbit-color-accent-soft: #ffb56e;
+  --orbit-color-line: #414141;
+  --orbit-radius-2: 2px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--page-bg, #000); }
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--orbit-color-text-primary);
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+input, select { font: inherit; color: inherit; }
+
+/* The Figma frames are 1440 wide; the stage keeps that canvas and scales it to the window. */
+.stage {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  zoom: var(--stage-zoom, 1);
+}
+.abs { position: absolute; }
+[hidden] { display: none !important; } /* a component display rule must not undo the hidden attribute */
+.center-x { left: 50%; transform: translateX(-50%); }
+.nowrap { white-space: nowrap; }
+.pre { white-space: pre; }
+
+/* Text styles (Figma) */
+.t-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.1px; color: var(--orbit-color-accent-soft); }
+.t-hero { font-size: 66px; font-weight: 800; letter-spacing: -2.4px; }
+.t-section { font-size: 48px; font-weight: 700; letter-spacing: -1.2px; }
+.t-feature { font-size: 42px; font-weight: 700; letter-spacing: -1px; }
+.t-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+.t-card { font-size: 17px; font-weight: 700; }
+.t-body-l { font-size: 17px; }
+.t-body-m { font-size: 16px; }
+.t-body-s { font-size: 14px; color: var(--orbit-color-text-secondary); }
+.t-meta { font-size: 10px; font-weight: 500; letter-spacing: 1px; color: var(--orbit-color-text-secondary); }
+.t-link { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: pre; }
+.t-label-strong { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }
+.t-caption { font-size: 11px; color: var(--orbit-color-text-secondary); }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--orbit-color-accent); color: var(--orbit-color-ink);
+  border-radius: var(--orbit-radius-2);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap;
+  transition: filter .15s;
+}
+.btn-primary:hover, .btn-primary:focus-visible { filter: brightness(1.08); }
+.btn-primary.sm { height: 48px; padding: 0 24px; width: 170px; font-size: 11px; letter-spacing: 0.4px; }
+.btn-primary.md { height: 50px; padding: 0 32px; }
+.btn-primary.lg { height: 54px; padding: 0 48px; }
+.btn-link:hover, .btn-link:focus-visible { color: var(--orbit-color-accent-soft); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 1px solid var(--orbit-color-accent); outline-offset: 2px; }
+
+.divider { background: var(--orbit-color-line); height: 1px; }
+
+/* Flow screens (Profile, Eligibility, Funding): absolute-positioned copy of the Figma frames */
+.flow-content { position: absolute; left: 80px; top: 150px; width: 1280px; height: 940px; background: #060606; }
+.flow-content p { position: absolute; }
+.f-eyebrow { font-size: 11px; font-weight: 600; line-height: 13px; color: var(--orbit-color-accent); }
+.f-h1 { font-size: 40px; font-weight: 700; line-height: 46px; }
+.f-lead { font-size: 15px; line-height: 21px; color: #a8a8a8; }
+.f-step { font-size: 11px; font-weight: 600; line-height: 12px; }
+.f-h2 { font-size: 22px; font-weight: 700; line-height: 26px; }
+.f-sub { font-size: 13px; line-height: 17px; color: #a8a8a8; }
+.f-note { font-size: 12px; line-height: 15px; color: #a8a8a8; }
+.f-side-title { font-size: 24px; font-weight: 700; line-height: 28px; }
+.f-side-sub { font-size: 14px; line-height: 19px; color: #a8a8a8; }
+.progress { position: absolute; left: 135px; top: 190px; height: 4px; border-radius: 3px; background: #424242; width: 270px; }
+.progress > i { display: block; height: 100%; border-radius: 3px; background: var(--orbit-color-accent); }
+.box { position: absolute; background: #131313; border: 1px solid #424242; border-radius: 3px; }
+.box-dark { position: absolute; background: #060606; border: 1px solid #424242; border-radius: 2px; }
+.side { left: 824px; top: 46px; width: 456px; height: 620px; border-radius: 4px; }
+.field {
+  position: absolute; height: 64px; width: 340px;
+  background: #131313; border: 1px solid #424242; border-radius: 3px;
+  padding: 0 15px; font-size: 14px; line-height: 16px; color: var(--orbit-color-text-primary);
+  appearance: none;
+}
+.field::placeholder { color: var(--orbit-color-text-primary); opacity: 1; }
+.field.alt { background: #141414; border-color: #4a4540; border-radius: 4px; font-size: 15px; color: #f7f1e8; }
+.field.alt::placeholder { color: #f7f1e8; }
+select.field { cursor: pointer; }
+select.field option { background: #131313; }
+.f-label { font-size: 11px; font-weight: 600; line-height: 13px; color: var(--orbit-color-accent); }
+.f-label.b { font-size: 12px; font-weight: 700; line-height: 16px; }
+.f-hint { font-size: 11px; line-height: 13px; color: #a8a8a8; }
+.f-hint.b { font-size: 12px; line-height: 16px; color: #b8aea2; }
+.f-action {
+  position: absolute; height: 52px; border-radius: 3px; background: var(--orbit-color-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; line-height: 12px; color: #090909; text-align: center;
+}
+.f-action:hover, .f-action:focus-visible { filter: brightness(1.08); }
+.f-footer-line { position: absolute; left: 80px; top: 1110px; width: 1280px; }
+.f-footer-text { position: absolute; left: 80px; top: 1131px; width: 300px; font-size: 11px; font-weight: 600; line-height: 15px; color: #ababab; white-space: pre; }

@@ -1,0 +1,66 @@
+---
+// ORBITA · Experience / Earth Orbit · V2 (Figma 898:668)
+import Experience from '../../components/Experience.astro';
+---
+<Experience
+  title="Earth Orbit"
+  hero={{
+    image: '/assets/orbit/hero.png', overlay: 'solid',
+    eyebrow: 'MISSION 01 · EARTH ORBIT', title: 'Ten minutes at\nthe edge of space.',
+    lead: 'A 10-minute suborbital reference experience.', status: 'CURRENT REFERENCE',
+    caption: 'ILLUSTRATIVE IMAGE AND DATA · NOT FINAL',
+  }}
+  facts={[
+    { label: 'DESTINATION', value: 'Earth orbit', note: 'Edge of space' },
+    { label: 'DURATION', value: '10 min', note: 'Liftoff to landing' },
+    { label: 'PEAK ALTITUDE', value: '~100 km', note: 'Example value' },
+    { label: 'CREW', value: '6 seats', note: 'Per flight (example)' },
+  ]}
+  flight={{
+    eyebrow: 'THE FLIGHT', title: 'Ten minutes,\nstart to finish.',
+    description: 'Drag the line to fly it. Illustrative timing and data.',
+    src: '/prototypes/orbit-flight/index.html', height: 992,
+  }}
+  cabin={{
+    eyebrow: 'YOUR CABIN', title: "Where you'll sit.",
+    description: 'Illustrative concept. The vehicle and seat are placeholders until we have final material.',
+    tiles: [
+      { src: '/assets/orbit/capsule-exterior.png', eyebrow: 'THE VEHICLE', title: 'The crew capsule', text: 'Six seats and large windows.' },
+      { src: '/assets/orbit/seat-cabin.png', eyebrow: 'YOUR SEAT', title: 'Built for the ride', text: 'Reclined for liftoff, free to float after.' },
+    ],
+  }}
+  view={{
+    eyebrow: 'THE VIEW', title: "What you'll see.\nWhat you'll do.",
+    description: 'From your window, the curve of the Earth. Inside, a few minutes with nothing holding you down.',
+    tile: { src: '/assets/orbit/window-view.png', eyebrow: 'FROM YOUR WINDOW', title: 'Earth from the window', text: 'A thin blue line below, a black sky above.' },
+    activities: [
+      { title: 'Float', text: 'Unbuckle and drift across the cabin.' },
+      { title: 'Look', text: 'Take in the curve of the Earth from your window.' },
+      { title: 'Capture', text: 'Take photos and video to keep.' },
+    ],
+  }}
+  path={{
+    eyebrow: 'YOUR PATH', title: 'From sign-up\nto liftoff.',
+    description: 'Illustrative steps. ORBIT handles each one with you.',
+    steps: [
+      { title: 'Choose your flight', text: 'Pick the trip and the date.' },
+      { title: 'Complete your profile', text: 'Your details and documents.' },
+      { title: 'Medical and paperwork', text: 'Checks and approvals, tracked for you.' },
+      { title: 'Train on site', text: 'Learn the capsule and what to do.' },
+      { title: 'Fly', text: 'Ten minutes you will remember.' },
+    ],
+  }}
+  people={{
+    eyebrow: 'PEOPLE WHO FLEW', title: 'Space changes\nthe people who go.',
+    description: 'Seeing our planet from above is something people carry home. Example images until we have real passengers and their permission.',
+    tiles: [
+      { src: '/assets/orbit/passenger-behind-window.png', eyebrow: 'EXAMPLE' },
+      { src: '/assets/orbit/passenger-glove-window.png', eyebrow: 'EXAMPLE' },
+      { src: '/assets/orbit/passengers-floating.png', eyebrow: 'EXAMPLE' },
+    ],
+  }}
+  next={{
+    eyebrow: 'NEXT STEP', title: 'Compare operators,\nor choose your flight.',
+    description: 'Compare operators side by side, or go straight to choosing your operator and date.',
+  }}
+/>

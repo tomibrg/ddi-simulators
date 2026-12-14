@@ -1,0 +1,86 @@
+---
+// ORBITA · Landing / Home · V2 (Figma 892:669)
+import Stage from '../layouts/Stage.astro';
+import Logo from '../components/Logo.astro';
+---
+<Stage title="Beyond the horizon" height={2560} bg="#090909">
+  <img class="abs" src="/figma/hero-orbit.png" alt="Spacecraft above Earth at sunrise" style="left:0;top:0;width:1440px;height:960px;object-fit:cover" />
+  <div class="abs" style="left:0;top:0;width:760px;height:960px;background:#090909a8"></div>
+  <div class="nav-band"></div>
+
+  <nav class="nav">
+    <Logo />
+    <div class="links">
+      <a href="#missions">MISSIONS</a>
+      <a href="#journey">THE JOURNEY</a>
+      <a href="/destinations">HOW IT WORKS</a>
+      <a href="#contact">CONTACT US</a>
+      <a class="btn-primary sm" href="/destinations">START PLANNING</a>
+    </div>
+  </nav>
+
+  <p class="abs t-eyebrow" style="left:80px;top:320px;width:340px">PRIVATE SPACEFLIGHT · FUTURE-READY</p>
+  <h1 class="abs t-hero" style="left:80px;top:355px;width:560px">Beyond<br />the horizon.</h1>
+  <p class="abs t-body-l" style="left:80px;top:520px;width:430px">Explore what is possible today and prepare for what comes next.</p>
+  <a class="abs btn-primary md" href="/destinations" style="left:80px;top:604px">EXPLORE MISSIONS</a>
+  <a class="abs t-link btn-link center-x" href="#start" style="left:350px;top:621px">HOW ORBITA WORKS  →</a>
+  <div class="abs" style="left:80px;top:862px;width:1280px;height:1px;background:#fff7ed59"></div>
+  <p class="abs meta" style="left:80px;top:888px;width:280px">01 — ORBITAL EXPERIENCE</p>
+  <p class="abs meta" style="left:1160px;top:888px;width:200px;text-align:right">SCROLL TO DISCOVER</p>
+
+  <section id="missions" class="abs" style="left:0;top:960px;width:1440px;height:330px;background:#090909">
+    <div class="abs header" style="left:80px;top:80px">
+      <p class="t-eyebrow">THE JOURNEY STARTS ON EARTH</p>
+      <h2 class="t-section">The mission begins<br />before launch.</h2>
+    </div>
+    <div class="abs" style="left:900px;top:120px;width:1px;height:130px;background:var(--orbit-color-line)"></div>
+    <p class="abs t-label-strong" style="left:940px;top:123px">DISCOVER</p>
+    <p class="abs t-body-s" style="left:940px;top:150px;width:210px">Real missions, made clear.</p>
+    <p class="abs t-label-strong" style="left:1180px;top:123px">PREPARE</p>
+    <p class="abs t-body-s" style="left:1180px;top:150px;width:180px">Your path, step by step.</p>
+  </section>
+
+  <section id="journey" class="abs" style="left:0;top:1290px;width:1440px;height:840px;background:#101010">
+    <img class="abs" src="/figma/story-preparation.png" alt="Astronaut looking at Earth through a cabin window" style="left:80px;top:80px;width:1280px;height:650px;object-fit:cover" />
+    <div class="abs" style="left:80px;top:470px;width:1280px;height:260px;background:#0909098c"></div>
+    <p class="abs t-eyebrow" style="left:128px;top:520px;width:330px">FROM INTEREST TO READINESS</p>
+    <h2 class="abs t-feature" style="left:128px;top:552px;width:500px">A clearer way<br />to prepare.</h2>
+    <p class="abs t-body-m" style="left:128px;top:656px;width:390px">Understand the process before you commit.</p>
+    <a class="abs t-link btn-link center-x" href="/destinations" style="left:1198.5px;top:657px;color:var(--orbit-color-accent-soft)">DISCOVER THE PROCESS  →</a>
+  </section>
+
+  <section id="start" class="abs" style="left:0;top:2130px;width:1440px;height:430px;background:#090909">
+    <div class="abs divider" style="left:80px;top:0;width:1280px"></div>
+    <div class="abs header" style="left:80px;top:70px">
+      <p class="t-eyebrow">YOUR FUTURE MISSION</p>
+      <h2 class="t-section">Your path to orbit<br />starts here.</h2>
+    </div>
+    <a class="abs btn-primary lg" href="/destinations" style="left:1060px;top:158px;width:300px">START PLANNING</a>
+  </section>
+
+  <footer id="contact" class="abs footer">
+    <div class="left">
+      <Logo size="small" />
+      <p>A future-facing space travel preparation platform.</p>
+    </div>
+    <p style="font-weight:500;letter-spacing:.5px">© 2026 ORBITA</p>
+    <p>CONTACT · <a href="mailto:hello@orbita.space">hello@orbita.space</a></p>
+    <p class="pre">INSTAGRAM  ·  LINKEDIN  ·  X</p>
+  </footer>
+</Stage>
+
+<style>
+  :global(html) { scroll-behavior: smooth; scroll-padding-top: calc(92px * var(--stage-zoom, 1)); }
+  /* Fixed nav: stays visible while scrolling. */
+  .nav-band { position: fixed; left: 0; top: 0; width: 1440px; height: 92px; background: #000000c2; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 9; }
+  .nav { position: fixed; left: 80px; top: 22px; width: 1280px; height: 64px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+  .links { display: flex; gap: 32px; align-items: center; }
+  .links a:not(.btn-primary) { font-size: 13px; font-weight: 500; color: #faf2e5; white-space: nowrap; }
+  .links a:not(.btn-primary):hover { color: var(--orbit-color-accent-soft); }
+  .meta { font-size: 10px; font-weight: 500; letter-spacing: 1px; }
+  .header { display: flex; flex-direction: column; gap: 24px; white-space: nowrap; }
+  .footer { left: 80px; top: 2485px; width: 1280px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
+  .footer .left { display: flex; gap: 64px; align-items: center; }
+  .footer p { font-size: 11px; color: var(--orbit-color-text-secondary); white-space: nowrap; }
+  .footer a:hover { color: var(--orbit-color-accent-soft); }
+</style>

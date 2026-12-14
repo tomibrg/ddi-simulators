@@ -1,0 +1,83 @@
+---
+// ORBITA · Eligibility · V2 (Figma 892:793) and its "Answers selected" state (966:682), toggled client-side.
+import FlowFrame from '../components/FlowFrame.astro';
+const reqs = [
+  ['Age requirement', 'You must be at least 18 years old to continue.', 'Age requirement confirmed: 18+'],
+  ['Medical readiness', 'A clinical review is needed before a mission is confirmed.', 'Clinical review will be coordinated'],
+  ['Training availability', 'Time available for physical and technical preparation.', 'Training availability recorded'],
+];
+const next = ['Provide your information', 'Review the result', 'Define your funding path'];
+---
+<FlowFrame title="Check your eligibility" back="/profile">
+  <p class="f-eyebrow" style="left:0;top:36px">INITIAL ELIGIBILITY</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Check your eligibility.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:710px" data-off="This first check estimates the preparation route you may need. It is not a medical decision." data-on="These quick answers create an initial preparation guide. They do not replace final medical clearance.">This first check estimates the preparation route you may need. It is not a medical decision.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 2 OF 3</p>
+  <div class="progress"><i style="width:180px"></i></div>
+
+  <h2 class="abs f-h2" style="left:0;top:246px">Requirements to review</h2>
+  <p class="f-sub" style="left:0;top:278px;width:620px" data-off="Select an initial answer for each requirement. You can revise it before funding." data-on="Choose an answer for each requirement. You can edit it before funding.">Select an initial answer for each requirement. You can revise it before funding.</p>
+
+  {reqs.map(([title, off, on], i) => (
+    <div class="req box" style={`left:0;top:${320 + i * 96}px`}>
+      <p class="req-title">{title}</p>
+      <p class="req-sub" data-off={off} data-on={on}>{off}</p>
+      <button class="select" aria-pressed="false">SELECT</button>
+    </div>
+  ))}
+
+  <a id="primary" class="f-action" href="/eligibility/result" style="left:0;top:622px;width:240px">VIEW PRELIMINARY RESULT</a>
+  <p class="f-note" style="left:0;top:692px;width:600px">Formal medical validation takes place before any mission is confirmed.</p>
+
+  <div class="box side"></div>
+  <h2 class="abs f-side-title" style="left:856px;top:78px">Preliminary result</h2>
+  <p class="f-side-sub" style="left:856px;top:118px;width:392px">Your initial requirements are reviewed here.</p>
+  <div class="box-dark" style="left:856px;top:144px;width:392px;height:124px"></div>
+  <p class="center" style="top:181px;font-size:16px;font-weight:700;line-height:19px" data-off="No result yet" data-on="Answers selected">No result yet</p>
+  <p class="center" style="left:876px;top:212px;width:352px;font-size:12px;line-height:16px;color:#ababab" data-off="Select the three answers to generate an initial planning guide." data-on="Review your answers, then open your preliminary guide.">Select the three answers to generate an initial planning guide.</p>
+  <p style="left:856px;top:314px;font-size:16px;font-weight:700;line-height:19px">What happens next</p>
+  {next.map((t, i) => (
+    <>
+      <p style={`left:856px;top:${354 + i * 38}px;font-size:12px;font-weight:600;line-height:13px;color:var(--orbit-color-accent)`}>0{i + 1}</p>
+      <p style={`left:892px;top:${352 + i * 38}px;font-size:13px;line-height:16px`}>{t}</p>
+    </>
+  ))}
+  <div class="box-dark" style="left:856px;top:504px;width:392px;height:62px"></div>
+  <p class="f-note" style="left:872px;top:525px;width:350px">Draft: final requirements depend on the selected mission.</p>
+</FlowFrame>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLElement>('.req')];
+  const isOn = (r: HTMLElement) => r.classList.contains('on');
+
+  function render() {
+    rows.forEach((r) => {
+      const b = r.querySelector('.select')!;
+      b.textContent = isOn(r) ? 'SELECTED' : 'SELECT';
+      b.setAttribute('aria-pressed', String(isOn(r)));
+      const sub = r.querySelector<HTMLElement>('.req-sub')!;
+      sub.textContent = (isOn(r) ? sub.dataset.on : sub.dataset.off) ?? '';
+    });
+    // Page copy switches to the "Answers selected" frame once every answer is in.
+    const all = rows.every(isOn);
+    document.querySelectorAll<HTMLElement>('.flow-content > [data-on]').forEach((el) => {
+      el.textContent = (all ? el.dataset.on : el.dataset.off) ?? '';
+    });
+  }
+
+  rows.forEach((r) => r.querySelector('.select')!.addEventListener('click', () => { r.classList.toggle('on'); render(); }));
+  document.getElementById('primary')!.addEventListener('click', (e) => {
+    // Prototype: the first click fills in the answers; once all are selected it opens the result.
+    if (!rows.every(isOn)) { e.preventDefault(); rows.forEach((r) => r.classList.add('on')); render(); }
+  });
+</script>
+
+<style>
+  .req { width: 720px; height: 76px; }
+  .req-title { left: 20px; top: 15px; width: 480px; font-size: 15px; font-weight: 600; line-height: 18px; }
+  .req-sub { left: 20px; top: 39px; width: 480px; font-size: 12px; line-height: 15px; color: #a8a8a8; }
+  .select { position: absolute; left: 591px; top: 19px; width: 100px; height: 36px; background: #060606; border: 1px solid #424242; border-radius: 2px; font-size: 11px; font-weight: 600; line-height: 12px; text-align: center; }
+  .select:hover { border-color: var(--orbit-color-accent); }
+  .req.on .select { background: var(--orbit-color-accent); border-color: var(--orbit-color-accent); color: #050505; }
+  .center { left: 856px; width: 392px; text-align: center; }
+</style>

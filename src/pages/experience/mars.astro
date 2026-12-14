@@ -1,0 +1,68 @@
+---
+// ORBITA · Experience / Mars Orbit · V2 (Figma 898:893)
+import Experience from '../../components/Experience.astro';
+---
+<Experience
+  title="Mars Orbit"
+  hero={{
+    image: '/assets/mars/hero.png', overlay: 'solid',
+    eyebrow: 'FUTURE PROJECTION · MARS ORBIT', title: 'One month\nin Mars orbit.',
+    lead: 'A future orbital concept around Mars.', status: 'FUTURE PROJECTION',
+    caption: 'ILLUSTRATIVE IMAGE AND DATA · NOT FINAL',
+  }}
+  facts={[
+    { label: 'DESTINATION', value: 'Mars orbit', note: 'No landing' },
+    { label: 'DURATION', value: '~30 days', note: 'Illustrative stay' },
+    { label: 'ORBIT ALTITUDE', value: '~300 km', note: 'Illustrative orbit' },
+    { label: 'CREW', value: '4 guests', note: 'Illustrative capacity' },
+  ]}
+  flight={{
+    eyebrow: 'THE FLIGHT', title: 'Earth to Mars.\nThen orbit.',
+    description: 'Follow an illustrative route from departure to a future orbital stay.',
+    src: '/prototypes/mars-flight/index.html', height: 720, fixed: true,
+    caption: 'ROUTE CALCULATED FROM THE PLANETS’ POSITIONS · ILLUSTRATIVE, NOT FLIGHT DATA',
+  }}
+  cabin={{
+    eyebrow: 'YOUR CABIN', title: 'Home for the transit.',
+    description: 'Illustrative concept. A small crew shares a long-distance cabin, routine and view.',
+    tiles: [
+      { src: '/assets/mars/transit-cabin.jpg', crop: 'left:-0.02%;top:-55.35%;width:100%;height:210.81%', eyebrow: 'THE VEHICLE', title: 'The transit cabin', text: 'A small crew, shared routines and a view of Mars.' },
+      { src: '/assets/mars/cabin-crew.png', eyebrow: 'YOUR SEAT', title: 'Built for the long haul', text: 'Made for rest, work and daily life during transit.' },
+    ],
+  }}
+  view={{
+    eyebrow: 'THE VIEW', title: 'Mars, up close.\nTime to take it in.',
+    description: 'From your window, Mars below. Inside, a long stay shaped by routine and perspective.',
+    tile: { src: '/assets/mars/window-view.jpg', crop: 'left:0.05%;top:-10.07%;width:99.95%;height:210.7%', eyebrow: 'FROM YOUR WINDOW', title: 'Mars from the window', text: 'Rust-colored horizons below, deep space above.' },
+    activities: [
+      { title: 'Observe', text: 'Make time for the view as Mars moves below.' },
+      { title: 'Drift', text: 'Move through the cabin in low gravity.' },
+      { title: 'Document', text: 'Record the moments you want to bring home.' },
+    ],
+  }}
+  path={{
+    eyebrow: 'YOUR PATH', title: 'From interest\nto mission readiness.',
+    description: 'Illustrative steps. ORBIT turns a future concept into a personal preparation path.',
+    steps: [
+      { title: 'Choose your concept', text: 'Start with the destination and intended route.' },
+      { title: 'Complete your profile', text: 'Your details and documents.' },
+      { title: 'Medical and paperwork', text: 'Checks and approvals, tracked for you.' },
+      { title: 'Train for transit', text: 'Build routines for a long-distance mission.' },
+      { title: 'Prepare for mission', text: 'Understand the next steps before a future launch.' },
+    ],
+  }}
+  people={{
+    eyebrow: 'FUTURE CREW', title: 'The long way\nchanges the view.',
+    description: 'Illustrative scenarios of the people, routines and perspectives a future Mars mission could bring.',
+    tiles: [
+      { src: '/assets/mars/crew-1.png', eyebrow: 'FUTURE SCENARIO' },
+      { src: '/assets/mars/crew-2.png', eyebrow: 'FUTURE SCENARIO' },
+      { src: '/assets/mars/crew-3.png', eyebrow: 'FUTURE SCENARIO' },
+    ],
+  }}
+  next={{
+    eyebrow: 'NEXT STEP', title: 'Start your preparation.',
+    description: 'Create a profile to explore the health, training, documentation and funding path.',
+    comingSoon: true,
+  }}
+/>

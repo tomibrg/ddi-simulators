@@ -1,0 +1,14 @@
+---
+interface Props { size?: 'large' | 'small'; href?: string; class?: string; style?: string }
+const { size = 'large', href = '/', class: cls = '', style = '' } = Astro.props;
+const large = size === 'large';
+---
+<a href={href} class={`logo ${cls}`} style={`gap:${large ? 10 : 7}px;${style}`} aria-label="ORBITA home">
+  <img src="/figma/logo-mark.svg" alt="" width={large ? 30 : 20} height={large ? 30 : 20} />
+  <span style={`font-size:${large ? 18 : 12}px`}>ORBITA</span>
+</a>
+
+<style>
+  .logo { display: flex; align-items: center; }
+  span { font-weight: 700; letter-spacing: 1px; color: var(--orbit-color-text-primary); white-space: nowrap; }
+</style>

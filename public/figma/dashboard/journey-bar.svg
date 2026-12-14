@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1200" height="12" viewBox="0 0 1200 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bar">
+<rect width="1200" height="4" transform="translate(0 4)" fill="#414141"/>
+<rect id="Elapsed" y="4" width="246" height="4" fill="#F5983B"/>
+<circle id="Now" cx="246" cy="6" r="4.5" fill="#F5983B" stroke-width="3" stroke="#101010"/>
+</g>
+</svg>

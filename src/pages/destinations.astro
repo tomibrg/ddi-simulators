@@ -1,0 +1,65 @@
+---
+// ORBITA · Destinations / Explore · V2 (Figma 892:707)
+import Stage from '../layouts/Stage.astro';
+import Logo from '../components/Logo.astro';
+import FlowNav from '../components/FlowNav.astro';
+import MissionContext from '../components/MissionContext.astro';
+
+const cards = [
+  { index: '01', name: 'EARTH ORBIT', href: '/experience/earth-orbit', left: 998, top: 515 },
+  { index: '02', name: 'SPACE STATION', href: '/experience/space-station', left: 160, top: 514 },
+  { index: '03', name: 'MOON', href: '/experience/moon', left: 668, top: 375 },
+  { index: '04', name: 'MARS', href: '/experience/mars', left: 1098, top: 144 },
+];
+---
+<Stage title="Choose your next horizon" height={1080} bg="#050505">
+  <img class="abs" src="/figma/destinations-constellation.png" alt="Space station, Moon, Mars and a spacecraft above Earth" style="left:0;top:0;width:1440px;height:1080px;object-fit:cover" />
+  <div class="abs" style="left:1280px;top:0;width:160px;height:1080px;background:linear-gradient(to right,#05050500,#050505e6)"></div>
+  <div class="abs" style="left:0;top:0;width:160px;height:1080px;background:linear-gradient(to right,#050505e6,#05050500)"></div>
+  <div class="abs" style="inset:0;background:#05050538"></div>
+  <div class="abs" style="left:0;top:0;width:1440px;height:92px;background:#05050599"></div>
+  <div class="abs" style="left:80px;top:89px;width:1280px;height:1px;background:#52545c8c"></div>
+
+  <p class="abs t-eyebrow" style="left:80px;top:176px;width:340px">DESTINATION SELECTOR · 04 ROUTES</p>
+  <h1 class="abs" style="left:80px;top:212px;width:520px;font-size:58px;font-weight:800;letter-spacing:-1.9px">Choose your<br />next horizon.</h1>
+
+  <MissionContext label="CURRENT REFERENCE" style="left:1000px;top:465px" />
+  <MissionContext label="NEAR-TERM CONCEPT" style="left:108px;top:455px" />
+  <MissionContext label="POSSIBLE ROUTE" style="left:646px;top:300px" />
+  <MissionContext label="FUTURE PROJECTION" style="left:1110px;top:96px" />
+
+  {cards.map((c) => (
+    <a class="abs card" href={c.href} style={`left:${c.left}px;top:${c.top}px`}>
+      <span class="rule"></span>
+      <span class="content">
+        <span class="idx">{c.index}</span>
+        <span class="name">{c.name}</span>
+        <span class="open">OPEN DASHBOARD  →</span>
+      </span>
+    </a>
+  ))}
+
+  <div class="abs" style="left:0;top:845px;width:1440px;height:235px;background:#0505058f"></div>
+  <div class="abs" style="left:80px;top:880px;width:1280px;height:1px;background:#fff7ed59"></div>
+  <p class="abs" style="left:80px;top:914px;width:440px;font-size:15px;font-weight:600">Four destinations. One preparation journey.</p>
+  <p class="abs" style="left:80px;top:946px;width:420px;font-size:14px;color:#b3b3b3">Choose a route to compare its experience and start your plan.</p>
+  <a class="abs cta" href="/experience/earth-orbit" style="left:1020px;top:900px">CHOOSE A DESTINATION TO START YOUR PLAN</a>
+
+  <Logo size="small" style="position:absolute;left:80px;top:1026px" />
+  <p class="abs" style="left:1278px;top:1035px;font-size:11px;font-weight:500;letter-spacing:.5px;color:#b3b3b3;white-space:nowrap">© 2026 ORBITA</p>
+
+  <FlowNav back="/" top={14} />
+</Stage>
+
+<style>
+  .card { display: flex; gap: 12px; align-items: center; width: 246px; height: 76px; padding: 0 12px; background: var(--orbit-color-ink); border-radius: var(--orbit-radius-2); transition: transform .2s; }
+  .card:hover { transform: translateY(-2px); }
+  .card:hover .open { color: var(--orbit-color-accent-soft); }
+  .rule { width: 2px; height: 50px; background: var(--orbit-color-accent); flex-shrink: 0; }
+  .content { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+  .idx { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--orbit-color-accent); }
+  .name { font-size: 17px; font-weight: 700; }
+  .open { font-size: 11px; font-weight: 600; letter-spacing: .4px; white-space: pre; }
+  .cta { padding: 12px 18px; background: #f5983b; border-radius: 2px; font-size: 13px; font-weight: 600; line-height: 16px; color: #090b12; white-space: nowrap; }
+  .cta:hover { filter: brightness(1.08); }
+</style>

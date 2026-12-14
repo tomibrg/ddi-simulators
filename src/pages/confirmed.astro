@@ -1,0 +1,55 @@
+---
+// ORBITA · Mission confirmed · V2 (Figma 966:752)
+import Stage from '../layouts/Stage.astro';
+import FlowNav from '../components/FlowNav.astro';
+const milestones = [
+  ['NOW', 'Medical review', 'Confirm the clinical documentation needed for your route.'],
+  ['NEXT', 'Preparation plan', 'Review training and readiness milestones.'],
+  ['LATER', 'Mission confirmation', 'Receive the final quote and signed agreement.'],
+];
+---
+<Stage title="Your planning workspace is ready" height={1080} bg="#090909">
+  <FlowNav back="/funding/card" top={16} />
+  <div class="abs divider" style="left:80px;top:95px;width:1280px"></div>
+
+  <p class="abs orange" style="left:80px;top:164px;font-size:14px">RESERVATION SECURED</p>
+  <h1 class="abs" style="left:80px;top:200px;width:720px;font-size:48px;font-weight:700">Your planning workspace is ready.</h1>
+  <p class="abs grey" style="left:80px;top:330px;width:650px;font-size:18px">Your reservation deposit is recorded. Keep moving through preparation at your own pace.</p>
+
+  <div class="abs" style="left:80px;top:382px;width:640px;height:92px;background:#2a160a;border:1px solid #f5983b;border-radius:4px"></div>
+  <p class="abs" style="left:104px;top:404px;font-size:14px;font-weight:600;color:#ffb56e">EARTH ORBIT 01 · DEPOSIT RESERVED</p>
+  <p class="abs" style="left:104px;top:432px;font-size:16px">Final mission payment only follows signed confirmation.</p>
+
+  <p class="abs orange" style="left:80px;top:514px;font-size:14px">YOUR NEXT THREE MILESTONES</p>
+  {milestones.map(([when, title, sub], i) => (
+    <div class="abs card" style={`left:${80 + i * 328}px;top:550px;width:304px;height:170px`}>
+      <p class="abs orange" style="left:19px;top:21px;font-size:13px">{when}</p>
+      <p class="abs" style="left:19px;top:51px;font-size:20px;font-weight:600">{title}</p>
+      <p class="abs grey" style="left:19px;top:85px;width:258px;font-size:14px">{sub}</p>
+    </div>
+  ))}
+
+  <div class="abs" style="left:1064px;top:164px;width:296px;height:532px;background:#0c0c0c;border:1px solid #414141;border-radius:4px"></div>
+  <p class="abs orange" style="left:1088px;top:190px;font-size:13px">FLIGHT TARGET</p>
+  <p class="abs" style="left:1088px;top:224px;font-size:38px;font-weight:700">AUG 14</p>
+  <p class="abs grey" style="left:1088px;top:274px;font-size:15px">2027 · Earth Orbit 01</p>
+  <p class="abs" style="left:1088px;top:340px;font-size:22px;font-weight:600">Roadmap ready</p>
+  <p class="abs grey" style="left:1088px;top:376px;width:240px;font-size:15px">Use the roadmap to follow each preparation milestone.</p>
+  <p class="abs" style="left:1088px;top:464px;width:240px;font-size:14px;color:#ffb56e">All dates are illustrative until final confirmation.</p>
+
+  <a class="abs action primary" href="/dashboard" style="left:80px;top:792px;width:328px">OPEN PREPARATION ROADMAP</a>
+  <a class="abs action secondary" href="/" style="left:428px;top:792px;width:206px">RETURN HOME</a>
+
+  <p class="abs grey" style="left:80px;top:1028px;font-size:12px">ORBITA / PRIVATE SPACE TRAVEL</p>
+</Stage>
+
+<style>
+  .orange { font-weight: 600; color: #f5983b; }
+  .grey { color: #ababab; }
+  .card { background: #101010; border: 1px solid #414141; border-radius: 4px; }
+  .action { height: 52px; display: flex; align-items: center; padding-left: 24px; border-radius: 2px; font-size: 14px; font-weight: 600; }
+  .primary { background: #f5983b; color: #050505; }
+  .secondary { background: #090909; border: 1px solid #414141; padding-left: 23px; }
+  .primary:hover { filter: brightness(1.08); }
+  .secondary:hover { border-color: var(--orbit-color-accent); }
+</style>

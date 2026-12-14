@@ -1,0 +1,42 @@
+---
+// The two "Funding option" cards of the Funding screens (Figma 892:900 / 892:905 and their selected states).
+interface Props { selected?: 'self' | 'sponsor' }
+const { selected } = Astro.props;
+const opts = [
+  {
+    id: 'self', left: 0, title: 'Self-funded', href: '/funding/self-funded',
+    desc: 'Use personal capital for the preparation and reservation deposit.',
+    link: selected === 'sponsor' ? 'Choose self-funded  →' : 'Explore self-funded  →',
+  },
+  {
+    id: 'sponsor', left: 380, title: 'Sponsor / institution', href: '/funding/sponsor',
+    desc: selected === 'sponsor' ? 'An organization funds all or part of the future mission.' : 'A company, university or institution supports the mission.',
+    link: selected === 'self' ? 'Add sponsor details  →' : 'Explore sponsor route  →',
+  },
+];
+---
+{opts.map((o) => {
+  const on = o.id === selected;
+  const muted = selected === 'sponsor' && !on;
+  return (
+    <a class:list={['opt', { on, muted, [o.id]: true }]} href={on ? undefined : o.href} aria-current={on ? 'true' : undefined} style={`left:${o.left}px`}>
+      <img src={on ? '/figma/radio-on.svg' : '/figma/radio-off.svg'} alt="" width="14" height="14" />
+      <span class="title">{o.title}</span>
+      <span class="desc">{o.desc}</span>
+      <span class="link">{on ? 'Selected' : o.link}</span>
+    </a>
+  );
+})}
+
+<style>
+  .opt { position: absolute; top: 320px; width: 340px; height: 128px; background: #131313; border: 1px solid #424242; border-radius: 3px; }
+  a.opt[href]:hover { border-color: #6a6a6a; }
+  .opt.muted { background: #141414; border-color: #4a4540; }
+  .opt.on { background: #452914; border-color: var(--orbit-color-accent); }
+  .opt.on.sponsor { background: #3c230f; }
+  .opt > * { position: absolute; }
+  img { left: 21px; top: 21px; }
+  .title { left: 51px; top: 19px; width: 250px; font-size: 16px; font-weight: 700; line-height: 18px; }
+  .desc { left: 21px; top: 55px; width: 292px; font-size: 12px; line-height: 16px; color: #a8a8a8; }
+  .link { left: 21px; top: 103px; font-size: 11px; font-weight: 600; line-height: 12px; white-space: pre; }
+</style>

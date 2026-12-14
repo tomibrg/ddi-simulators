@@ -1,0 +1,36 @@
+---
+// Right-hand "Side information" panel of the Funding screens.
+interface Props {
+  title: string;
+  amount?: string;
+  amountSize?: number;
+  listTitle: string;
+  items: string[];
+  estimateNote: string;
+  noteTitle?: string;
+  note: string;
+}
+const { title, amount, amountSize = 36, listTitle, items, estimateNote, noteTitle, note } = Astro.props;
+---
+<div class="box side"></div>
+<h2 class="abs f-side-title" style="left:856px;top:78px">{title}</h2>
+<p class="f-side-sub" style="left:856px;top:118px">Earth Orbit 01</p>
+{amount && <p style={`left:856px;top:156px;width:392px;font-size:${amountSize}px;line-height:15px;color:#faf2e5`}>{amount}</p>}
+<div class="abs" style="left:856px;top:220px;width:392px;height:1px;background:#424242"></div>
+<p class="h" style="top:248px">{listTitle}</p>
+{items.map((t, i) => (
+  <>
+    <p style={`left:856px;top:${288 + i * 38}px;font-size:13px;font-weight:600;line-height:14px;color:${i === 0 ? 'var(--orbit-color-accent)' : 'var(--orbit-color-text-primary)'}`}>✓</p>
+    <p style={`left:884px;top:${286 + i * 38}px;width:280px;font-size:13px;line-height:16px`}>{t}</p>
+  </>
+))}
+<p class="h" style="top:428px">Estimated full mission</p>
+<p style="left:856px;top:464px;font-size:20px;line-height:16px;color:#a8a8a8">From USD 55M</p>
+<p style="left:856px;top:498px;width:350px;font-size:13px;line-height:16px;color:#a8a8a8">{estimateNote}</p>
+<div class="abs" style="left:856px;top:552px;width:392px;height:88px;border-radius:2px;background:#171109;border:1px solid #59381c"></div>
+{noteTitle && <p style="left:872px;top:566px;font-size:12px;line-height:16px;color:var(--orbit-color-accent)">{noteTitle}</p>}
+<p style="left:872px;top:592px;width:344px;font-size:12px;line-height:15px;color:#a8a8a8">{note}</p>
+
+<style>
+  .h { left: 856px; font-size: 15px; font-weight: 700; line-height: 18px; }
+</style>

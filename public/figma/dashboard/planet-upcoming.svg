@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Roadmap / Planet">
+<circle id="Sphere" cx="40" cy="40" r="31.5" fill="url(#paint0_radial_0_230)" stroke="#414141"/>
+<ellipse id="Band" cx="40" cy="46" rx="26" ry="3.5" fill="#FFF7ED" fill-opacity="0.06"/>
+<ellipse id="Band_2" cx="40" cy="30" rx="20" ry="2" fill="#FFF7ED" fill-opacity="0.06"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_230" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28.48 27.2) scale(44.4444)">
+<stop stop-color="#4D4D4D"/>
+<stop offset="0.5" stop-color="#222222"/>
+<stop offset="1" stop-color="#0C0C0C"/>
+</radialGradient>
+</defs>
+</svg>

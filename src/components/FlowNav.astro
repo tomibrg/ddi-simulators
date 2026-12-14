@@ -1,0 +1,42 @@
+---
+// Navigation / Flow: back button + centered brand (Figma 803:101).
+import Logo from './Logo.astro';
+interface Props { back: string; top?: number; label?: string }
+// The label names the screen the link goes back to.
+const labels: Record<string, string> = {
+  '/': 'BACK TO HOME',
+  '/destinations': 'BACK TO DESTINATIONS',
+  '/experience/earth-orbit': 'BACK TO EARTH ORBIT',
+  '/choose': 'BACK TO CHOOSE YOUR FLIGHT',
+  '/profile': 'BACK TO PROFILE',
+  '/eligibility': 'BACK TO ELIGIBILITY',
+  '/eligibility/result': 'BACK TO ELIGIBILITY',
+  '/funding': 'BACK TO FUNDING',
+  '/funding/self-funded': 'BACK TO FUNDING',
+  '/funding/card': 'BACK TO PAYMENT',
+  '/confirmed': 'BACK TO CONFIRMATION',
+};
+const { back, top = 28 } = Astro.props;
+const label = Astro.props.label ?? labels[back.split('?')[0]] ?? 'BACK';
+---
+<div class="nav-band" style={`height:${top + 78}px`}></div>
+<nav class="flow-nav" style={`top:${top}px`}>
+  <div class="back-area">
+    <a class="back" href={back}><span class="arrow">←</span><span>{label}</span></a>
+  </div>
+  <div class="brand"><Logo /></div>
+  <div class="spacer"></div>
+</nav>
+
+<style>
+  /* Fixed so the nav stays visible while scrolling; the band keeps it readable over content. */
+  .nav-band { position: fixed; left: 0; top: 0; width: 1440px; background: #09090994; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 9; }
+  .flow-nav { position: fixed; left: 80px; width: 1280px; height: 64px; display: flex; align-items: center; z-index: 10; }
+  .back-area { width: 250px; height: 64px; display: flex; align-items: center; }
+  .back { display: flex; align-items: center; gap: 8px; height: 35px; min-width: 220px; padding: 9px 16px; border-radius: 6px; font-weight: 500; white-space: nowrap; }
+  .back:hover { background: #ffffff0f; }
+  .arrow { font-size: 14px; color: #faf2e5; }
+  .back span:last-child { font-size: 13px; color: #f5f0e5; }
+  .brand { width: 780px; height: 64px; display: flex; align-items: center; justify-content: center; }
+  .spacer { width: 250px; height: 64px; }
+</style>

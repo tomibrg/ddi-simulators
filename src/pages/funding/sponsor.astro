@@ -1,0 +1,57 @@
+---
+// ORBITA · Funding · Sponsor · V2 (Figma 898:2387)
+import FlowFrame from '../../components/FlowFrame.astro';
+import FundingOptions from '../../components/FundingOptions.astro';
+import FundingSide from '../../components/FundingSide.astro';
+---
+<FlowFrame title="Add sponsor details" back="/funding" mission={false}>
+  <p class="f-eyebrow" style="left:0;top:36px">FUNDING &amp; PAYMENT</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Add sponsor details.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:720px">Tell us who supports the mission. We will review this before any financial commitment.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 3 OF 3</p>
+  <div class="progress"><i style="width:270px"></i></div>
+  <h2 class="abs f-h2" style="left:0;top:246px">Sponsor / institution selected</h2>
+  <p class="f-sub" style="left:0;top:278px;width:620px">Add the organization and contact responsible for the support.</p>
+  <FundingOptions selected="sponsor" />
+
+  <!-- Inputs have no name: submitting only moves on to the dashboard, nothing is sent or stored. -->
+  <form action="/dashboard">
+    <label class="f-label" for="org" style="position:absolute;left:0;top:492px">SPONSOR INFORMATION</label>
+    <input class="field" id="org" required placeholder="Enter organization name" style="left:0;top:514px" />
+    <p class="f-hint" style="left:0;top:586px">Required</p>
+    <label class="f-label" for="type" style="position:absolute;left:380px;top:492px">SPONSOR TYPE</label>
+    <select class="field" id="type" required style="left:380px;top:514px">
+      <option value="">University, company or government</option>
+      <option>University</option><option>Company</option><option>Government</option><option>Foundation</option>
+    </select>
+    <p class="f-hint" style="left:380px;top:586px">Required</p>
+
+    <label class="f-label b" for="contact" style="position:absolute;left:0;top:608px">CONTACT PERSON</label>
+    <input class="field alt" id="contact" required placeholder="Enter full name" style="left:0;top:630px" />
+    <p class="f-hint b" style="left:0;top:702px">Required</p>
+    <label class="f-label b" for="work" style="position:absolute;left:380px;top:608px">WORK EMAIL</label>
+    <input class="field alt" id="work" type="email" required placeholder="name@organization.com" style="left:380px;top:630px" />
+    <p class="f-hint b" style="left:380px;top:702px">Required</p>
+
+    <label class="f-label b" for="scope" style="position:absolute;left:0;top:726px">COVERAGE SCOPE</label>
+    <select class="field alt" id="scope" required style="left:0;top:748px;width:720px">
+      <option value="">Select what the sponsor will cover</option>
+      <option>Participation</option><option>Training</option><option>Insurance</option><option>The full program</option>
+    </select>
+    <p class="f-hint b" style="left:0;top:820px;width:720px">Participation, training, insurance or the full program</p>
+
+    <button class="f-action" type="submit" style="left:0;top:852px;width:210px">SUBMIT FOR REVIEW</button>
+  </form>
+  <p class="f-note" style="left:0;top:910px;width:620px">We will confirm the sponsor information before advancing to preparation.</p>
+
+  <FundingSide
+    title="Sponsor review"
+    amount="No deposit due"
+    amountSize={32}
+    listTitle="What we need from the sponsor"
+    items={['Coverage scope for the mission', 'Authorized contact and verification', 'Sponsor agreement or support letter']}
+    estimateNote="Final pricing depends on the operator, route and scope of coverage."
+    noteTitle="REVIEW TERMS"
+    note="No personal payment is requested until the sponsor agreement is complete."
+  />
+</FlowFrame>

@@ -1,0 +1,90 @@
+---
+// ORBITA · Profile · V2 (Figma 892:728; Blue Origin 898:2204 and Rocket Lab 898:2269 only change the saved flight).
+import FlowFrame from '../components/FlowFrame.astro';
+import { operators } from '../data/operators.js';
+const journey = [
+  ['01', 'Personal details', 'Basic information. Your flight is already saved.'],
+  ['02', 'Eligibility', 'Initial requirements and medical orientation.'],
+  ['03', 'Funding', 'Choose a funding path before preparation.'],
+];
+---
+<FlowFrame title="My profile" back="/choose" mission={false}>
+  <p class="f-eyebrow" style="left:0;top:36px">MY PROFILE</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Tell us about your mission.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:700px">Create your profile so we can prepare the flight you chose.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 1 OF 3</p>
+  <div class="progress"><i style="width:90px"></i></div>
+
+  <h2 class="abs f-h2" style="left:0;top:246px">Personal information</h2>
+  <p class="f-sub" style="left:0;top:278px">The essentials needed to begin your route.</p>
+
+  <label class="f-label" for="name" style="position:absolute;left:0;top:322px">FULL NAME</label>
+  <input class="field" id="name" placeholder="Enter your name" autocomplete="name" style="left:0;top:344px" />
+  <label class="f-label" for="email" style="position:absolute;left:380px;top:322px">EMAIL ADDRESS</label>
+  <input class="field" id="email" type="email" placeholder="name@email.com" autocomplete="email" style="left:380px;top:344px" />
+  <label class="f-label" for="country" style="position:absolute;left:0;top:430px">COUNTRY OF RESIDENCE</label>
+  <select class="field" id="country" style="left:0;top:452px">
+    <option value="">Select a country</option>
+    <option>Argentina</option><option>Brazil</option><option>Canada</option><option>Chile</option><option>France</option>
+    <option>Germany</option><option>Japan</option><option>Mexico</option><option>Spain</option><option>United Kingdom</option>
+    <option>United States</option><option>Uruguay</option><option>Other</option>
+  </select>
+  <label class="f-label" for="age" style="position:absolute;left:380px;top:430px">AGE</label>
+  <select class="field" id="age" style="left:380px;top:452px">
+    <option value="">Select an option</option>
+    <option>18–29</option><option>30–44</option><option>45–59</option><option>60+</option>
+  </select>
+
+  <p class="f-label" style="left:0;top:550px">YOUR FLIGHT · SAVED</p>
+  <div class="saved">
+    <div class="row">
+      <div class="status"><img src="/figma/check.svg" alt="" width="14" height="14" /><span class="t-eyebrow">SAVED TO YOUR PROFILE</span></div>
+      <a id="change" class="t-link btn-link" href="/choose">CHANGE FLIGHT  →</a>
+    </div>
+    <p class="t-title" style="position:static">Earth Orbit 01</p>
+    <div class="details">
+      <div><span class="t-meta">OPERATOR</span><span class="t-body-m" id="op">{operators[0].name}</span></div>
+      <div><span class="t-meta">DEPARTURE</span><span class="t-body-m" id="date">{operators[0].dates[0].full}</span></div>
+      <div><span class="t-meta">PASSENGER</span><span class="t-body-m">You</span></div>
+    </div>
+  </div>
+
+  <a class="f-action" href="/eligibility" style="left:0;top:793px;width:250px">CONTINUE TO ELIGIBILITY</a>
+  <p class="f-note" style="left:0;top:863px">Your profile remains editable.</p>
+
+  <h2 class="abs f-side-title" style="left:856px;top:78px">Your journey</h2>
+  <p class="f-side-sub" style="left:856px;top:118px;width:392px">The profile is your starting point for a personalized preparation path.</p>
+  <div class="abs" style="left:863px;top:176px;width:1px;height:196px;background:#a8a8a8d9"></div>
+  {journey.map(([n, title, sub], i) => (
+    <>
+      <img class="abs" src={i === 0 ? '/figma/journey-active.svg' : '/figma/journey-idle.svg'} alt="" width="20" height="20" style={`left:854px;top:${168 + i * 76}px`} />
+      <p style={`left:898px;top:${168 + i * 76}px;font-size:12px;font-weight:700;line-height:13px;color:${i === 0 ? 'var(--orbit-color-accent)' : 'var(--orbit-color-text-primary)'}`}>{n}</p>
+      <p style={`left:934px;top:${166 + i * 76}px;font-size:15px;font-weight:600;line-height:17px`}>{title}</p>
+      <p class="f-note" style={`left:934px;top:${189 + i * 76}px;width:300px`}>{sub}</p>
+    </>
+  ))}
+  <div class="box-dark" style="left:856px;top:494px;width:392px;height:92px"></div>
+  <p class="f-eyebrow" style="left:872px;top:510px">PROFILE DRAFT</p>
+  <p class="f-note" style="left:872px;top:536px;width:340px;line-height:16px">Fields and steps will be validated with the final flow.</p>
+</FlowFrame>
+
+<script>
+  import { operators } from '../data/operators.js';
+  const params = new URLSearchParams(location.search);
+  const op = operators.find((o) => o.id === params.get('op')) ?? operators[0];
+  const date = op.dates[Number(params.get('date')) || 0] ?? op.dates[0];
+  document.getElementById('op')!.textContent = op.name;
+  document.getElementById('date')!.textContent = date.full;
+  const back = `/choose?op=${op.id}&date=${op.dates.indexOf(date)}`;
+  (document.getElementById('change') as HTMLAnchorElement).href = back;
+  document.querySelector<HTMLAnchorElement>('nav a.back')!.href = back;
+</script>
+
+<style>
+  .saved { position: absolute; left: 0; top: 574px; width: 720px; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; background: #452914; border: 1px solid var(--orbit-color-accent); border-radius: 3px; }
+  .saved p { position: static; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  .status { display: flex; gap: 8px; align-items: center; }
+  .details { display: flex; gap: 24px; }
+  .details > div { flex: 1 0 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+</style>

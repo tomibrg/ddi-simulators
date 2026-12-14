@@ -1,0 +1,14 @@
+---
+// Header of the auto-layout screens (Choose your flight, Operator details): hairline + Navigation / Flow.
+import FlowNav from './FlowNav.astro';
+interface Props { back: string }
+const { back } = Astro.props;
+---
+<header>
+  <div class="divider"></div>
+  <FlowNav back={back} top={48} />
+</header>
+
+<style>
+  header { height: 112px; padding: 28px 80px 0; }
+</style>

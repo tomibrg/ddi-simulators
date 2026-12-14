@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  height?: number;
+  bg?: string;
+}
+const { title, height, bg = '#000' } = Astro.props;
+---
+<!doctype html>
+<html lang="en" style={`--page-bg:${bg}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ORBITA</title>
+    <link rel="icon" href="/figma/logo-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Frames are designed at 1440px: scale the whole canvas to the window width (no side bars, no sideways scroll).
+      // shortcut: scales instead of reflowing, so on phones the page is a shrunk desktop; needs per-page mobile layouts to reflow.
+      const fit = () => document.documentElement.style.setProperty('--stage-zoom', String(document.documentElement.clientWidth / 1440));
+      fit();
+      addEventListener('resize', fit);
+      addEventListener('load', fit);
+    </script>
+  </head>
+  <body>
+    <div class="stage" style={`height:${height ? `${height}px` : "auto"};background:${bg}`}>
+      <slot />
+    </div>
+  </body>
+</html>

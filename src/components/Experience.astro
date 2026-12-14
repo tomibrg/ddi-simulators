@@ -1,0 +1,198 @@
+---
+// ORBITA · Experience / <trip> · V2 (Figma 898:668, 898:893, 898:1020, 898:1226).
+// The "Flight timeline" section of the frame is replaced by the team's live simulator.
+import Stage from '../layouts/Stage.astro';
+import FlowNav from './FlowNav.astro';
+import MissionContext from './MissionContext.astro';
+import SectionHeader from './SectionHeader.astro';
+import FooterDesktop from './FooterDesktop.astro';
+
+type Header = { eyebrow: string; title: string; description?: string };
+type Tile = { src: string; eyebrow: string; title?: string; text?: string; crop?: string };
+type Step = { title: string; text: string };
+interface Props {
+  title: string;
+  hero: { image: string; overlay: 'solid' | 'gradient'; eyebrow: string; title: string; lead: string; status: string; caption: string };
+  facts: { label: string; value: string; note: string }[];
+  flight: Header & { src: string; height: number; fixed?: boolean; caption?: string };
+  cabin: Header & { tiles: Tile[] };
+  view?: Header & { tile: Tile; activities: Step[] };
+  path: Header & { steps: Step[] };
+  people: Header & { tiles: Tile[] };
+  next: Header & { comingSoon?: boolean };
+}
+const { title, hero, facts, flight, cabin, view, path, people, next } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Stage title={title} bg="#090909">
+  <section class="hero">
+    <img class="hero-img" src={hero.image} alt="" />
+    {hero.overlay === 'solid'
+      ? <div class="abs overlay-solid"></div>
+      : <><div class="abs overlay-grad"></div><div class="abs bottom-fade"></div></>}
+    <p class="abs t-eyebrow nowrap" style="left:80px;top:200px">{hero.eyebrow}</p>
+    <h1 class="abs t-hero" style="left:80px;top:236px;white-space:pre">{hero.title}</h1>
+    <p class="abs t-body-l" style="left:80px;top:420px;width:480px">{hero.lead}</p>
+    <MissionContext label={hero.status} dot="/figma/detail-dot.svg" style="left:80px;top:480px;gap:0" />
+    <a class="abs quick" href="/choose" style="left:80px;top:526px">
+      <span>QUICK VIEW · TIMELINE · CABIN · REQUIREMENTS</span>
+      <span class="quick-cta">CHOOSE FLIGHT</span>
+    </a>
+    <div class="abs hero-rule"></div>
+    <div class="abs facts">
+      {facts.map((f) => (
+        <div class="fact">
+          <p class="t-label-strong" style="color:var(--orbit-color-accent-soft)">{f.label}</p>
+          <p class="t-feature">{f.value}</p>
+          <p class="t-caption">{f.note}</p>
+        </div>
+      ))}
+    </div>
+    <p class="abs t-meta nowrap" style="left:80px;top:796px">{hero.caption}</p>
+    <FlowNav back="/destinations" top={14} />
+  </section>
+
+  <section class="sec">
+    <SectionHeader eyebrow={flight.eyebrow} title={flight.title} description={flight.description} />
+    {flight.fixed ? (
+      <div class="sim-frame">
+        <iframe src={flight.src} title={`${title} simulator`} width="1280" height={flight.height} loading="lazy"></iframe>
+      </div>
+    ) : (
+      <iframe class="sim" data-embed src={flight.src} title={`${title} simulator`} width="1280" style={`height:${flight.height}px`} loading="lazy"></iframe>
+    )}
+    {flight.caption && <p class="t-meta">{flight.caption}</p>}
+  </section>
+
+  <section class="sec alt">
+    <SectionHeader eyebrow={cabin.eyebrow} title={cabin.title} description={cabin.description} />
+    <div class="row">
+      {cabin.tiles.map((t) => (
+        <div class="tile">
+          <div class="media"><img src={t.src} alt="" style={t.crop} class:list={{ crop: t.crop }} /></div>
+          <div class="info">
+            <p class="t-eyebrow">{t.eyebrow}</p>
+            <p class="t-card">{t.title}</p>
+            <p class="t-body-s">{t.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {view && (
+    <section class="sec">
+      <SectionHeader eyebrow={view.eyebrow} title={view.title} description={view.description} />
+      <div class="row">
+        <div class="tile">
+          <div class="media"><img src={view.tile.src} alt="" style={view.tile.crop} class:list={{ crop: view.tile.crop }} /></div>
+          <div class="info">
+            <p class="t-eyebrow">{view.tile.eyebrow}</p>
+            <p class="t-card">{view.tile.title}</p>
+            <p class="t-body-s">{view.tile.text}</p>
+          </div>
+        </div>
+        <div class="activities">
+          {view.activities.map((s, i) => (
+            <div class="step"><p class="idx">{n(i)}</p><p class="t-card">{s.title}</p><p class="t-body-s">{s.text}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec alt">
+    <SectionHeader eyebrow={path.eyebrow} title={path.title} description={path.description} />
+    <div class="row">
+      {path.steps.map((s, i) => (
+        <div class="step"><p class="idx">{n(i)}</p><p class="t-card">{s.title}</p><p class="t-body-s">{s.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <SectionHeader eyebrow={people.eyebrow} title={people.title} description={people.description} />
+    <div class="row">
+      {people.tiles.map((t) => (
+        <div class="tile">
+          <div class="media"><img src={t.src} alt="" /></div>
+          <div class="info"><p class="t-eyebrow">{t.eyebrow}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="divider" style="width:1280px"></div>
+    <div class="cta-row">
+      <SectionHeader eyebrow={next.eyebrow} title={next.title} description={next.description} />
+      {next.comingSoon ? (
+        <span class="btn-primary lg" style="width:340px" aria-disabled="true">COMING SOON...</span>
+      ) : (
+        <div class="actions">
+          <a class="t-link btn-link" href="/operators">COMPARE OPERATORS  →</a>
+          <a class="btn-primary lg" href="/choose" style="width:340px">CHOOSE YOUR FLIGHT</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="sec foot"><FooterDesktop /></section>
+</Stage>
+
+<script>
+  // The simulators are same-origin pages: hide their own header (this page already shows it)
+  // and grow the iframe to the simulator's height so it reads as part of the page.
+  document.querySelectorAll<HTMLIFrameElement>('iframe[data-embed]').forEach((frame) => {
+    const fit = () => {
+      const doc = frame.contentDocument;
+      if (!doc?.body) return;
+      if (!doc.getElementById('orbita-embed')) {
+        const style = doc.createElement('style');
+        style.id = 'orbita-embed';
+        style.textContent = '.page>header{display:none}.page{padding:0!important;max-width:none!important}html,body{overflow:hidden}';
+        doc.head.append(style);
+      }
+      frame.style.height = `${doc.documentElement.scrollHeight}px`;
+    };
+    frame.addEventListener('load', () => {
+      fit();
+      if (frame.contentDocument) new ResizeObserver(fit).observe(frame.contentDocument.body);
+    });
+  });
+</script>
+
+<style>
+  .hero { position: relative; height: 830px; overflow: hidden; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--orbit-color-line); }
+  .overlay-solid { left: 0; top: 0; bottom: 0; width: 760px; background: #090909a8; }
+  .overlay-grad { left: 0; top: 0; bottom: 0; width: 760px; background: linear-gradient(90deg, #090909a8, #09090966 55%, #09090900); }
+  .bottom-fade { left: 0; top: 450px; width: 1440px; height: 380px; background: linear-gradient(180deg, #09090900, #090909e6); }
+  .quick { display: flex; gap: 20px; align-items: flex-start; padding: 8px 8px 8px 14px; background: #131724; border: 1px solid #3b4054; border-radius: 2px; font-size: 11px; font-weight: 600; line-height: 14px; white-space: nowrap; color: #abb2c7; }
+  .quick-cta { padding: 9px 14px; background: #f5983b; color: #090b12; border-radius: 2px; }
+  .quick:hover .quick-cta { filter: brightness(1.08); }
+  .hero-rule { left: 80px; top: 656px; width: 1280px; height: 1px; background: #fff7ed59; }
+  .facts { left: 80px; top: 680px; width: 1280px; display: flex; gap: 32px; white-space: nowrap; }
+  .fact { flex: 1 0 0; display: flex; flex-direction: column; gap: 8px; }
+
+  .sec { display: flex; flex-direction: column; align-items: center; gap: 64px; padding: 80px; background: var(--orbit-color-bg); }
+  .sec > :global(*) { width: 1280px; }
+  .sec.alt { background: var(--orbit-color-bg-alt); }
+  .sec.foot { padding: 48px 80px; }
+  .sim { display: block; border: 0; background: var(--orbit-color-bg); }
+  .sim-frame { height: 720px; background: var(--orbit-color-ink); border: 1px solid var(--orbit-color-line); border-radius: var(--orbit-radius-2); overflow: hidden; }
+  .sim-frame iframe { display: block; border: 0; margin: -1px; }
+
+  .row { display: flex; gap: 32px; align-items: flex-start; }
+  .tile { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+  .media { position: relative; height: 380px; overflow: hidden; border: 1px solid var(--orbit-color-line); }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .media img.crop { inset: auto; height: auto; object-fit: fill; }
+  .info { display: flex; flex-direction: column; gap: 8px; }
+  .activities { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 32px; }
+  .step { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid var(--orbit-color-line); }
+  .idx { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--orbit-color-accent); }
+  .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .actions { display: flex; align-items: center; gap: 32px; }
+  span.btn-primary { cursor: default; }
+</style>

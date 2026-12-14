@@ -1,0 +1,15 @@
+---
+// Section Header (Figma 450:26): eyebrow + title (\n = line break) + description.
+interface Props { eyebrow: string; title: string; description?: string }
+const { eyebrow, title, description } = Astro.props;
+---
+<div class="section-header">
+  <p class="t-eyebrow">{eyebrow}</p>
+  <h2 class="t-section">{title}</h2>
+  {description && <p class="t-body-s">{description}</p>}
+</div>
+
+<style>
+  .section-header { display: flex; flex-direction: column; gap: 24px; white-space: pre-line; }
+  .t-body-s { white-space: nowrap; }
+</style>

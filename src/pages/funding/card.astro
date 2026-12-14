@@ -1,0 +1,52 @@
+---
+// ORBITA · Funding · Card payment · V2 (Figma 898:2452). Demo form: nothing is charged, sent or stored.
+import FlowFrame from '../../components/FlowFrame.astro';
+import FundingSide from '../../components/FundingSide.astro';
+---
+<FlowFrame title="Confirm your reservation deposit" back="/funding/self-funded" mission={false}>
+  <p class="f-eyebrow" style="left:0;top:36px">FUNDING &amp; PAYMENT</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Confirm your reservation deposit.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:720px">Card payments are for a refundable reservation deposit, never the full mission cost.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 3 OF 3</p>
+  <div class="progress"><i style="width:270px"></i></div>
+  <h2 class="abs f-h2" style="left:0;top:246px">Card payment</h2>
+  <p class="f-sub" style="left:0;top:278px;width:620px">Use a personal card to secure the reservation deposit after review.</p>
+
+  <!-- No name attributes and autocomplete off: this prototype never reads or sends card data. -->
+  <form action="/confirmed" autocomplete="off">
+    <label class="f-label" for="holder" style="position:absolute;left:0;top:298px">CARDHOLDER NAME</label>
+    <input class="field" id="holder" placeholder="Alex Morgan" style="left:0;top:320px" />
+    <p class="f-hint" style="left:0;top:392px">Name as shown on card</p>
+    <label class="f-label" for="number" style="position:absolute;left:380px;top:298px">CARD NUMBER</label>
+    <input class="field" id="number" inputmode="numeric" placeholder="••••  ••••  ••••  4242" style="left:380px;top:320px;white-space:pre" />
+    <p class="f-hint" style="left:380px;top:392px">Securely processed</p>
+
+    <label class="f-label b" for="expiry" style="position:absolute;left:0;top:420px">EXPIRY DATE</label>
+    <input class="field alt" id="expiry" placeholder="MM / YY" style="left:0;top:442px" />
+    <p class="f-hint b" style="left:0;top:514px">Required</p>
+    <label class="f-label b" for="cvc" style="position:absolute;left:380px;top:420px">SECURITY CODE</label>
+    <input class="field alt" id="cvc" inputmode="numeric" placeholder="CVC" style="left:380px;top:442px" />
+    <p class="f-hint b" style="left:380px;top:514px">Required</p>
+    <label class="f-label b" for="billing" style="position:absolute;left:0;top:538px">BILLING COUNTRY</label>
+    <select class="field alt" id="billing" style="left:0;top:560px;width:720px">
+      <option value="">Select country</option>
+      <option>Argentina</option><option>Brazil</option><option>Canada</option><option>Chile</option><option>France</option>
+      <option>Germany</option><option>Japan</option><option>Mexico</option><option>Spain</option><option>United Kingdom</option>
+      <option>United States</option><option>Uruguay</option><option>Other</option>
+    </select>
+    <p class="f-hint b" style="left:0;top:632px;width:720px">Needed for taxes and payment processing</p>
+
+    <button class="f-action" type="submit" style="left:0;top:646px;width:720px">CONFIRM SECURE DEPOSIT</button>
+  </form>
+  <p class="f-note" style="left:0;top:716px;width:620px">Your card is used for the reservation deposit only. Final mission payment follows signed confirmation.</p>
+
+  <FundingSide
+    title="Reservation deposit"
+    amount="USD 150,000"
+    listTitle="What this deposit secures"
+    items={['Eligibility review and mission file', 'Priority seat allocation request', 'Secure payment processing']}
+    estimateNote="Taxes, insurance and operations are quoted after review."
+    noteTitle="DEPOSIT TERMS"
+    note="The final quote and refund policy are shown before any charge."
+  />
+</FlowFrame>

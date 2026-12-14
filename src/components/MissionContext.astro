@@ -1,0 +1,15 @@
+---
+// Mission / Context chip (Figma 895:297); also used as "Mission / Status" on Destinations.
+interface Props { label: string; style?: string; dot?: string }
+const { label, style = '', dot = '/figma/status-dot.svg' } = Astro.props;
+---
+<div class="chip" style={style}>
+  <img src={dot} alt="" width="6" height="6" />
+  <span>{label}</span>
+</div>
+
+<style>
+  .chip { position: absolute; display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; background: #131724; border: 1px solid #3b4054; border-radius: 2px; z-index: 1; }
+  img { margin-top: 1px; }
+  span { font-size: 11px; font-weight: 600; line-height: 14px; color: #f5f0e5; white-space: nowrap; }
+</style>

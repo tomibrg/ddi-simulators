@@ -1,0 +1,56 @@
+---
+// ORBITA · Experience / Space Station · V2 (Figma 898:1226)
+import Experience from '../../components/Experience.astro';
+---
+<Experience
+  title="Space Station"
+  hero={{
+    image: '/assets/iss/hero.png', overlay: 'gradient',
+    eyebrow: 'MISSION 01 · SPACE STATION', title: 'Live beyond\nthe atmosphere.',
+    lead: 'A 14-day orbital-stay concept.', status: 'NEAR-TERM CONCEPT',
+    caption: 'ILLUSTRATIVE IMAGE AND DATA · NOT FINAL',
+  }}
+  facts={[
+    { label: 'DESTINATION', value: 'Space station', note: 'Low Earth orbit' },
+    { label: 'DURATION', value: '14 days', note: 'Training to return' },
+    { label: 'ALTITUDE', value: '~400 km', note: 'Reference orbit' },
+    { label: 'CREW', value: '4 guests', note: 'Illustrative capacity' },
+  ]}
+  flight={{
+    eyebrow: 'ON BOARD', title: 'One day,\nsixteen sunrises.',
+    description: 'Drag the line to live a day on the station. Illustrative schedule and data.',
+    src: '/prototypes/iss-flight/index.html', height: 924,
+  }}
+  cabin={{
+    eyebrow: 'LIFE ON BOARD', title: 'Home for two weeks.',
+    description: 'Illustrative concept. Images show an example of the station experience.',
+    tiles: [
+      { src: '/assets/iss/sleep-module.png', eyebrow: 'THE STATION', title: 'A home in orbit', text: 'Private modules, shared views and a clear daily rhythm.' },
+      { src: '/assets/iss/cupola-photo.png', eyebrow: 'YOUR VIEW', title: 'Earth, always in sight.', text: 'A cupola window makes the station feel connected to home.' },
+    ],
+  }}
+  path={{
+    eyebrow: 'YOUR PATH', title: 'From sign-up\nto liftoff.',
+    description: 'Illustrative steps. ORBIT handles each one with you.',
+    steps: [
+      { title: 'Choose your flight', text: 'Pick the trip and the date.' },
+      { title: 'Complete your profile', text: 'Your details and documents.' },
+      { title: 'Medical and paperwork', text: 'Checks and approvals, tracked for you.' },
+      { title: 'Train for microgravity', text: 'Practice the routines that make station life familiar.' },
+      { title: 'Fly', text: 'Fourteen days you will remember.' },
+    ],
+  }}
+  people={{
+    eyebrow: 'PEOPLE WHO FLEW', title: 'Space changes\nthe people who go.',
+    description: 'Seeing our planet from above is something people carry home. Example images until we have real passengers and their permission.',
+    tiles: [
+      { src: '/assets/iss/crew-1.png', eyebrow: 'EXAMPLE' },
+      { src: '/assets/iss/crew-2.png', eyebrow: 'EXAMPLE' },
+      { src: '/assets/iss/crew-3.png', eyebrow: 'EXAMPLE' },
+    ],
+  }}
+  next={{
+    eyebrow: 'NEXT STEP', title: 'Compare operators,\nor choose your flight.',
+    description: 'Compare operators side by side, or go straight to choosing your operator and date.',
+  }}
+/>

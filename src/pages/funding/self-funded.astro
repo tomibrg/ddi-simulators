@@ -1,0 +1,44 @@
+---
+// ORBITA · Funding · Self-funded · V2 (Figma 898:2334)
+import FlowFrame from '../../components/FlowFrame.astro';
+import FundingOptions from '../../components/FundingOptions.astro';
+import FundingSide from '../../components/FundingSide.astro';
+---
+<FlowFrame title="Fund this mission independently" back="/funding" mission={false}>
+  <p class="f-eyebrow" style="left:0;top:36px">FUNDING &amp; PAYMENT</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Fund this mission independently.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:720px">Review the estimated commitment and reserve a place with a refundable deposit.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 3 OF 3</p>
+  <div class="progress"><i style="width:270px"></i></div>
+  <h2 class="abs f-h2" style="left:0;top:246px">Self-funded selected</h2>
+  <p class="f-sub" style="left:0;top:278px;width:620px">Personal funding covers the reservation deposit while the final quote is reviewed.</p>
+  <FundingOptions selected="self" />
+
+  <label class="f-label" for="method" style="position:absolute;left:0;top:492px">PAYMENT METHOD</label>
+  <select class="field" id="method" style="left:0;top:514px">
+    <option>Card payment</option>
+    <option>Bank transfer</option>
+  </select>
+  <p class="f-hint" style="left:0;top:586px;width:340px">Card payments are for reservation deposits only.</p>
+  <p class="f-label" style="left:380px;top:492px">SECURE CHECKOUT</p>
+  <a class="field link-field" href="/funding/card" style="left:380px;top:514px">Add card details  →</a>
+  <p class="f-hint" style="left:380px;top:586px;width:340px">Reservation deposit only. Final terms appear before confirmation.</p>
+
+  <a class="f-action" href="/funding/card" style="left:0;top:614px;width:210px">CONTINUE TO PAYMENT</a>
+  <p class="f-note" style="left:0;top:684px;width:620px">No full mission payment is collected at this stage.</p>
+
+  <FundingSide
+    title="Reservation deposit"
+    amount="USD 150,000"
+    listTitle="What this deposit secures"
+    items={['Eligibility review and mission file', 'Priority seat allocation request', 'Secure payment processing']}
+    estimateNote="Taxes, insurance and operations are quoted after review."
+    noteTitle="DEPOSIT TERMS"
+    note="The final quote and refund policy are shown before any charge."
+  />
+</FlowFrame>
+
+<style>
+  .link-field { display: flex; align-items: center; white-space: pre; }
+  .link-field:hover { border-color: var(--orbit-color-accent); }
+</style>

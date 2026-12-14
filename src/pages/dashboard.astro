@@ -1,0 +1,285 @@
+---
+// ORBITA · Mission dashboard · V2 (Figma 892:940)
+import Stage from '../layouts/Stage.astro';
+import FlowNav from '../components/FlowNav.astro';
+import FooterDesktop from '../components/FooterDesktop.astro';
+
+const D = '/figma/dashboard';
+const keyDates = [
+  ['NEXT MEDICAL EXAM', 'Thu, 12 Nov 2026', '09:30 · Partner clinic · in 12 days', true],
+  ['PREPARATION STARTS', 'Mon, 30 Nov 2026', 'Base modules · in 30 days', false],
+  ['ON-SITE TRAINING', '10 – 13 Aug 2027', '3 days at the launch site', false],
+  ['LAUNCH DATE', 'Sat, 14 Aug 2027', '06:40 local · West Texas spaceport', false],
+];
+const done = [[172, 152], [512, 272], [862, 142], [1112, 382]];
+const upcoming = [[330, 530], [290, 920], [660, 980]];
+// [left, top, meta, title, description, metaColor]
+const labels = [
+  [194.8, 55, '01 · COMPLETED · 18 AUG', 'Planning', 'Missions explored, compared and Earth Orbit 01 chosen.', 'soft'],
+  [455, 380, '02 · COMPLETED · 02 SEP', 'Profile', 'Personal details, documents and destination interest.', 'soft'],
+  [805, 45, '03 · VERIFIED · 21 SEP', 'Eligibility', 'Initial requirements and identity checked.', 'soft'],
+  [888, 387.5, '04 · SECURED · 15 OCT', 'Funding', 'Self-funded. Deposit and balance plan saved.', 'soft'],
+  [575, 720, '05 · NEXT STOP · 12 NOV', 'Medical review', 'Clinical exam and fitness certificate.', 'accent'],
+  [230, 433, '06 · FROM 30 NOV', 'Preparation', 'Base modules + modules for your mission and spacecraft.', 'grey'],
+  [140.4, 1012, '07 · 10–13 AUG 2027', 'Training', 'Capsule mock-up, entry, exit and emergency drills.', 'grey'],
+  [595, 883, '08 · BY 30 JUL 2027', 'Final checklist', 'Conditions, documents and confirmed flight date.', 'grey'],
+  [1025, 990, '09 · LIFTOFF · 14 AUG 2027', 'Launch', 'Your flight, operated by the aerospace company.', 'accent'],
+];
+const tasks = [
+  ['01', 'Book your clinical exam', 'DONE', 'done'],
+  ['02', 'Upload medical history and current medication', 'DUE 10 NOV', 'accent'],
+  ['03', 'Attend your exam · Thu 12 Nov, 09:30', 'BOOKED', 'soft'],
+  ['04', 'Receive your fitness certificate', '~ 26 NOV', 'grey'],
+];
+const progress = [
+  ['MISSION', 'Earth Orbit 01'],
+  ['FUNDING', 'Self-funded'],
+  ['LAUNCH DATE', 'Sat, 14 Aug 2027'],
+  ['COMING UP', 'Preparation → Training → Checklist'],
+];
+// [date, year, task, sub, phase, status, statusColor, dateAccent]
+const todos = [
+  ['10 NOV', '2026', 'Upload medical history and current medication', 'Required before your clinical exam.', 'MEDICAL', 'DUE IN 10 DAYS', 'accent', true],
+  ['12 NOV', '2026', 'Clinical exam', 'Partner clinic · 09:30 · Bring your ID and previous studies.', 'MEDICAL', 'BOOKED', 'soft', true],
+  ['30 NOV', '2026', 'Start the base preparation module', 'Unlocks after medical approval.', 'PREPARATION', 'UPCOMING', 'grey', false],
+  ['15 JAN', '2027', 'Pay the remaining balance (50%)', 'Self-funded plan · second installment.', 'FUNDING', 'UPCOMING', 'grey', false],
+  ['01 JUN', '2027', 'Passport, visa and travel insurance', 'Entry permits for the launch country.', 'CHECKLIST', 'UPCOMING', 'grey', false],
+  ['30 JUL', '2027', 'Final checklist and flight date confirmation', 'The operator confirms conditions and your seat.', 'CHECKLIST', 'UPCOMING', 'grey', false],
+  ['10 AUG', '2027', 'Arrive at the launch site', 'Three days of on-site training: capsule mock-up and emergency drills.', 'TRAINING', 'UPCOMING', 'grey', false],
+  ['14 AUG', '2027', 'Liftoff · 06:40', 'Your flight, operated by the aerospace company.', 'LAUNCH', 'T-0', 'accent', true],
+];
+const color = { soft: 'var(--orbit-color-accent-soft)', accent: 'var(--orbit-color-accent)', grey: 'var(--orbit-color-text-secondary)', done: 'var(--orbit-color-text-secondary)' };
+---
+<Stage title="Your path to launch" height={3876} bg="#090909">
+  <FlowNav back="/confirmed" top={16} />
+  <a class="abs top-action ghost" href="/destinations" style="left:975px;top:42px">EXPLORE DESTINATIONS</a>
+  <a class="abs top-action solid" href="/" style="left:1175px;top:42px">RETURN TO ORBIT HOME</a>
+  <div class="abs divider" style="left:80px;top:95px;width:1280px"></div>
+
+  <div class="abs col nowrap" style="left:80px;top:150px;gap:16px">
+    <p class="t-eyebrow">MISSION DASHBOARD · EARTH ORBIT 01</p>
+    <h1 class="t-hero">Your path to launch.</h1>
+    <p class="t-body-l grey">Everything you need to do before liftoff: key dates, your next step<br />and where your ship is on the route right now.</p>
+  </div>
+
+  <!-- Countdown -->
+  <section class="abs panel countdown">
+    <img class="abs" src={`${D}/countdown-glow.svg`} alt="" style="left:599px;top:-221px;width:1080px;height:740px" />
+    <div class="row" style="align-items:flex-start">
+      <div class="col nowrap" style="gap:10px">
+        <p class="t-eyebrow" style="color:var(--orbit-color-accent)">T-MINUS TO LIFTOFF</p>
+        <p class="t-title">Saturday, 14 August 2027 · 06:40 local time</p>
+        <p class="t-body-s">West Texas spaceport · Earth Orbit 01 · Seat 4 of 6</p>
+      </div>
+      <div class="live"><img src={`${D}/live-dot.svg`} alt="" width="7" height="7" /><span>LIVE COUNTDOWN</span></div>
+    </div>
+    <div class="row digits" style="align-items:flex-start" aria-live="off">
+      <div class="unit"><span class="big" id="cd-d">286</span><span class="u">DAYS</span></div>
+      <span class="big sep">:</span>
+      <div class="unit"><span class="big" id="cd-h">14</span><span class="u">HOURS</span></div>
+      <span class="big sep">:</span>
+      <div class="unit"><span class="big" id="cd-m">58</span><span class="u">MINUTES</span></div>
+      <span class="big sep">:</span>
+      <div class="unit"><span class="big" id="cd-s" style="color:var(--orbit-color-accent)">32</span><span class="u">SECONDS</span></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <img src={`${D}/journey-bar.svg`} alt="" width="1200" height="12" style="margin:-4px 0" />
+      <div class="row t-meta nowrap">
+        <span>JOURNEY STARTED · 18 AUG 2026</span>
+        <span style="color:var(--orbit-color-accent-soft)">TODAY · DAY 74 OF 361</span>
+        <span>LIFTOFF · 14 AUG 2027</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="abs keydates">
+    {keyDates.map(([k, v, s, on]) => (
+      <div class:list={['tile', { on }]}>
+        <p class="t-eyebrow" style={`color:${on ? 'var(--orbit-color-accent)' : 'var(--orbit-color-text-secondary)'}`}>{k}</p>
+        <p class="t-title nowrap">{v}</p>
+        <p class="t-body-s">{s}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="abs col nowrap" style="left:80px;top:1064px;gap:14px">
+    <p class="t-eyebrow">YOUR ROUTE</p>
+    <h2 class="t-section">Nine phases to orbit.</h2>
+    <p class="t-body-l grey">Every planet is a phase. Your ship moves forward as you complete them —<br />wherever it is now, the next planet is your next step.</p>
+  </div>
+
+  <!-- Roadmap map (decorative) -->
+  <div class="abs map" aria-hidden="true">
+    <div class="abs" style="left:820px;top:690px;width:620px;height:420px"><span class="bleed" style="inset:-42.86% -29.03%"><img src={`${D}/nebula-1.svg`} alt="" /></span></div>
+    <div class="abs" style="left:440px;top:440px;width:520px;height:360px"><span class="bleed" style="inset:-47.22% -32.69%"><img src={`${D}/nebula-2.svg`} alt="" /></span></div>
+    <div class="abs" style="left:-40px;top:20px;width:520px;height:320px"><span class="bleed" style="inset:-50% -30.77%"><img src={`${D}/nebula-3.svg`} alt="" /></span></div>
+    <img class="abs" src={`${D}/stars.svg`} alt="" style="left:0;top:0;width:1440px;height:1120px" />
+    <img class="abs" src={`${D}/orbit-ring.png`} alt="" style="left:850px;top:740px;width:560px;height:300px;opacity:.35" />
+    <img class="abs" src={`${D}/orbit-ring-outer.png`} alt="" style="left:690px;top:655px;width:880px;height:470px;opacity:.2" />
+    <img class="abs" src={`${D}/route.svg`} alt="" style="left:-45px;top:0;width:1485px;height:1120px" />
+    {done.map(([l, t]) => <div class="abs" style={`left:${l}px;top:${t}px;width:96px;height:96px`}><span class="bleed" style="inset:-18.75%"><img src={`${D}/planet-done.svg`} alt="" /></span></div>)}
+    <div class="abs" style="left:580px;top:540px;width:200px;height:200px">
+      <img class="abs" src={`${D}/halo-outer.png`} alt="" style="left:2px;top:2px;width:196px;height:196px;opacity:.45" />
+      <img class="abs" src={`${D}/halo-inner.svg`} alt="" style="left:24px;top:24px;width:152px;height:152px" />
+      <div class="abs" style="left:38px;top:38px;width:124px;height:124px"><span class="bleed" style="inset:-32.26%"><img src={`${D}/glow.svg`} alt="" /></span></div>
+      <img class="abs" src={`${D}/sphere.svg`} alt="" style="left:44px;top:44px;width:112px;height:112px" />
+      <img class="abs" src={`${D}/crater.svg`} alt="" style="left:115px;top:90px;width:18px;height:12px" />
+      <img class="abs" src={`${D}/crater-small.svg`} alt="" style="left:81px;top:126px;width:10px;height:8px" />
+    </div>
+    {upcoming.map(([l, t]) => <img class="abs" src={`${D}/planet-upcoming.svg`} alt="" style={`left:${l}px;top:${t}px;width:80px;height:80px`} />)}
+    <div class="abs" style="left:990px;top:790px;width:280px;height:200px"><span class="bleed" style="inset:-15.5% 0"><img src={`${D}/planet-destination.svg`} alt="" /></span></div>
+    <div class="abs ship" style="left:877.3px;top:564.05px;width:125.399px;height:91.902px">
+      <div style="position:relative;width:115px;height:50px;transform:rotate(156.37deg)"><span class="bleed" style="inset:-41.25% -19.57%"><img src={`${D}/ship.svg`} alt="" /></span></div>
+    </div>
+    <div class="abs" style="left:1004px;top:644px;width:1px;height:30px;background:var(--orbit-color-accent);opacity:.7"></div>
+    <img class="abs" src={`${D}/tag-dot.svg`} alt="" style="left:1001px;top:641px;width:7px;height:7px" />
+  </div>
+  <div class="abs map-labels">
+    {labels.map(([l, t, meta, title, desc, c]) => (
+      <div class="abs col label" style={`left:${l}px;top:${t}px`}>
+        <p class="meta" style={`color:${color[c]}`}>{meta}</p>
+        <p class="t-title nowrap">{title}</p>
+        <p class="t-body-s">{desc}</p>
+      </div>
+    ))}
+    <a class="abs here" href="#next-stop" style="left:1086.5px;top:674px">
+      <span class="t-eyebrow" style="color:var(--orbit-color-accent)">YOU ARE HERE</span>
+      <span style="font-size:14px">Medical exam in 12 days →</span>
+    </a>
+  </div>
+  <div class="abs legend">
+    <span><img src={`${D}/dot-completed.svg`} alt="" width="12" height="12" />COMPLETED</span>
+    <span><img src={`${D}/dot-next.svg`} alt="" width="12" height="12" />NEXT STOP</span>
+    <span><img src={`${D}/dot-upcoming.svg`} alt="" width="12" height="12" />UPCOMING</span>
+  </div>
+
+  <!-- Phase details -->
+  <div class="abs phases">
+    <section id="next-stop" class="panel" style="width:760px">
+      <div class="row nowrap">
+        <p class="t-eyebrow" style="color:var(--orbit-color-accent)">NEXT STOP · PHASE 05 OF 09</p>
+        <p class="t-meta">EXAM IN 12 DAYS</p>
+      </div>
+      <div class="col" style="gap:12px">
+        <h2 class="t-feature">Medical review</h2>
+        <p class="t-body-m grey">Your clinical exam is booked for Thursday 12 November at 09:30. Once it is approved, your preparation modules and training schedule unlock.</p>
+      </div>
+      <div class="col nowrap">
+        {tasks.map(([n, t, s, c], i) => (
+          <div class="row task" style={i === tasks.length - 1 ? 'border-bottom:1px solid var(--orbit-color-line)' : ''}>
+            <div class="row" style="gap:14px">
+              <span class="idx" style={c === 'done' ? '' : 'color:var(--orbit-color-text-secondary)'}>{n}</span>
+              <span class="t-body-m" style={c === 'done' ? 'color:var(--orbit-color-text-secondary)' : ''}>{t}</span>
+            </div>
+            <span class="t-meta" style={`color:${color[c]}`}>{s}</span>
+          </div>
+        ))}
+      </div>
+      <div class="row" style="gap:32px;justify-content:flex-start">
+        <a class="btn-primary md" href="#todo">VIEW APPOINTMENT</a>
+        <a class="t-link btn-link" href="#todo" style="color:var(--orbit-color-accent-soft)">RESCHEDULE  →</a>
+      </div>
+    </section>
+    <section class="panel" style="width:490px">
+      <p class="t-eyebrow">MISSION PROGRESS</p>
+      <div class="row nowrap" style="gap:14px;align-items:baseline;justify-content:flex-start">
+        <span class="t-hero">4/9</span>
+        <span class="t-body-m grey">phases complete</span>
+      </div>
+      <div style="width:410px;height:4px;background:var(--orbit-color-line)"><div style="width:182px;height:4px;background:var(--orbit-color-accent)"></div></div>
+      <div class="col nowrap">
+        {progress.map(([k, v], i) => (
+          <div class="row detail" style={i === progress.length - 1 ? 'border-bottom:1px solid var(--orbit-color-line)' : ''}>
+            <span class="t-meta">{k}</span><span style="font-size:14px">{v}</span>
+          </div>
+        ))}
+      </div>
+      <p class="t-body-s">Dates depend on your medical approval and the operator’s flight schedule.</p>
+    </section>
+  </div>
+
+  <!-- Before liftoff -->
+  <section id="todo" class="abs panel todo">
+    <div class="row nowrap" style="align-items:flex-end">
+      <div class="col" style="gap:12px">
+        <p class="t-eyebrow">BEFORE LIFTOFF</p>
+        <h2 class="t-feature">Your to-do list.</h2>
+      </div>
+      <p class="t-body-s">8 tasks until launch · 1 due in the next 10 days</p>
+    </div>
+    <div class="col">
+      {todos.map(([d, y, t, s, phase, status, c, hot], i) => (
+        <div class="row todo-row" style={i === todos.length - 1 ? 'border-bottom:1px solid var(--orbit-color-line)' : ''}>
+          <div class="col nowrap" style="gap:4px;width:96px;flex-shrink:0">
+            <span class="t-card" style={hot ? 'color:var(--orbit-color-accent)' : ''}>{d}</span>
+            <span class="t-meta">{y}</span>
+          </div>
+          <div class="col" style="gap:4px;flex:1 0 0;min-width:1px">
+            <span class="t-body-m">{t}</span>
+            <span class="t-body-s">{s}</span>
+          </div>
+          <span class="phase t-meta">{phase}</span>
+          <span class="t-meta" style={`width:120px;text-align:right;color:${color[c]}`}>{status}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="abs divider" style="left:80px;top:3793px;width:1280px"></div>
+  <div class="abs" style="left:80px;top:3821px"><FooterDesktop /></div>
+</Stage>
+
+<script>
+  // Live countdown, starting from the frame's 286:14:58:32 (dates in this dashboard are illustrative).
+  let left = ((286 * 24 + 14) * 60 + 58) * 60 + 32;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+  setInterval(() => {
+    left = Math.max(0, left - 1);
+    set('cd-d', String(Math.floor(left / 86400)));
+    set('cd-h', pad(Math.floor(left / 3600) % 24));
+    set('cd-m', pad(Math.floor(left / 60) % 60));
+    set('cd-s', pad(left % 60));
+  }, 1000);
+</script>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+  .col { display: flex; flex-direction: column; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  .grey { color: var(--orbit-color-text-secondary); }
+  .top-action { position: fixed; padding: 12px 18px; border-radius: 2px; font-size: 13px; font-weight: 600; line-height: 16px; white-space: nowrap; z-index: 11; }
+  .ghost { background: #131724; border: 1px solid #f5983b; color: #f5983b; }
+  .solid { background: #f5983b; color: #090b12; }
+  .top-action:hover { filter: brightness(1.12); }
+  .panel { display: flex; flex-direction: column; gap: 24px; padding: 40px; background: var(--orbit-color-bg-alt); border: 1px solid var(--orbit-color-line); border-radius: var(--orbit-radius-2); overflow: hidden; }
+  .countdown { left: 80px; top: 361px; width: 1280px; padding: 44px 40px; gap: 36px; position: absolute; }
+  .countdown > :not(img) { position: relative; }
+  .live { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--orbit-color-accent); border-radius: 2px; font-size: 11px; font-weight: 700; letter-spacing: .8px; color: var(--orbit-color-accent); white-space: nowrap; }
+  .unit { display: flex; flex-direction: column; gap: 6px; }
+  .big { font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -6px; font-variant-numeric: tabular-nums; }
+  .sep { color: var(--orbit-color-line); }
+  .u { font-size: 11px; font-weight: 600; letter-spacing: 1.1px; color: var(--orbit-color-text-secondary); }
+  .keydates { left: 80px; top: 819px; display: flex; gap: 20px; }
+  .tile { width: 305px; display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--orbit-color-bg-alt); border: 1px solid var(--orbit-color-line); border-radius: 2px; }
+  .tile.on { background: var(--orbit-color-ink); border-color: var(--orbit-color-accent); }
+  .legend { right: 80px; top: 1190px; display: flex; gap: 28px; z-index: 1; }
+  .legend span { display: flex; gap: 10px; align-items: center; font-size: 11px; font-weight: 500; letter-spacing: .2px; color: var(--orbit-color-text-secondary); white-space: nowrap; }
+  .map, .map-labels { left: 0; top: 1185px; width: 1440px; height: 1120px; }
+  .map { overflow: hidden; }
+  .bleed { position: absolute; display: block; }
+  .bleed img { display: block; width: 100%; height: 100%; }
+  .ship { display: flex; align-items: center; justify-content: center; }
+  .label { width: 210px; gap: 6px; }
+  .meta { font-size: 10px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+  .here { transform: translateX(-50%); display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: var(--orbit-color-ink); border: 1px solid var(--orbit-color-accent); border-radius: 2px; white-space: nowrap; }
+  .here:hover { background: #1a0f05; }
+  .phases { left: 80px; top: 2345px; display: flex; gap: 30px; }
+  .phases .panel { height: 527px; }
+  .task { padding: 16px 0; border-top: 1px solid var(--orbit-color-line); }
+  .idx { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--orbit-color-text-secondary); }
+  .detail { padding: 14px 0; border-top: 1px solid var(--orbit-color-line); }
+  .todo { left: 80px; top: 2902px; width: 1280px; padding: 44px 40px; gap: 28px; position: absolute; }
+  .todo-row { gap: 32px; padding: 18px 0; border-top: 1px solid var(--orbit-color-line); justify-content: flex-start; }
+  .phase { padding: 6px 10px; border: 1px solid var(--orbit-color-line); border-radius: 2px; white-space: nowrap; }
+</style>

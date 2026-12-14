@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Sphere" cx="56" cy="56" r="55.25" fill="url(#paint0_radial_0_283)" stroke-width="1.5" stroke="#FFB56E"/>
+<defs>
+<radialGradient id="paint0_radial_0_283" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(33.6 31.36) scale(82.3529)">
+<stop stop-color="#FFCF98"/>
+<stop offset="0.33" stop-color="#F5983B"/>
+<stop offset="0.66" stop-color="#7E3A0E"/>
+<stop offset="1" stop-color="#140A04"/>
+</radialGradient>
+</defs>
+</svg>

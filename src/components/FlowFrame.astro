@@ -1,0 +1,16 @@
+---
+// Shared frame of Profile, Eligibility and Funding (1440×1180): flow nav, dividers, content panel, footer.
+import Stage from '../layouts/Stage.astro';
+import FlowNav from './FlowNav.astro';
+import MissionContext from './MissionContext.astro';
+interface Props { title: string; back: string; mission?: boolean; height?: number }
+const { title, back, mission = true, height = 1180 } = Astro.props;
+---
+<Stage title={title} height={height}>
+  <div class="abs divider" style="left:80px;top:95px;width:1280px"></div>
+  <div class="flow-content"><slot /></div>
+  <div class="divider f-footer-line" style={`top:${height - 70}px`}></div>
+  <p class="f-footer-text" style={`top:${height - 49}px`}>ORBITA  /  PRIVATE SPACE TRAVEL</p>
+  <FlowNav back={back} />
+  {mission && <MissionContext label="EARTH ORBIT 01 · MISSION SAVED" style="left:430px;top:178px" />}
+</Stage>

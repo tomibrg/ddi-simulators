@@ -1,0 +1,88 @@
+---
+// ORBITA · Operator details · V2 (Figma 898:1919, with the Blue Origin 898:2014 and Rocket Lab 898:2109 states).
+import Stage from '../layouts/Stage.astro';
+import AutoHeader from '../components/AutoHeader.astro';
+import AutoFooter from '../components/AutoFooter.astro';
+import { operators, detailRows } from '../data/operators.js';
+---
+<Stage title="Compare operators in detail" height={1206} bg="#090909">
+  <AutoHeader back="/choose" />
+  <main class="content">
+    <div class="heading">
+      <a id="back-choose" class="t-link btn-link" href="/choose">‹  BACK TO CHOOSE YOUR FLIGHT</a>
+      <p class="t-eyebrow">COMPARE &amp; CHOOSE · DETAILS</p>
+      <h1 class="t-feature">Compare operators in detail.</h1>
+      <p class="t-body-m muted">The details behind the numbers: deposit, payments, cancellation, licences, logistics and requirements.</p>
+    </div>
+
+    <div class="table">
+      <div class="row head">
+        <div class="label"></div>
+        {operators.map((o) => (
+          <div class="cell head-cell" data-col={o.id}>
+            <p class="t-eyebrow">{o.tag}</p>
+            <p class="t-card">{o.name}</p>
+            <p class="t-title">{o.price}</p>
+            <p class="t-link selected-mark">SELECTED  ✓</p>
+            <button class="t-link btn-link pick" data-pick={o.id}>SELECT {o.name.toUpperCase()}  →</button>
+          </div>
+        ))}
+      </div>
+      {detailRows.map(([label, key]) => (
+        <>
+          <div class="divider"></div>
+          <div class="row">
+            <div class="label"><p class="t-eyebrow" style="color:var(--orbit-color-text-secondary)">{label}</p></div>
+            {operators.map((o) => <div class="cell" data-col={o.id}><p class="t-body-s">{o.details[key]}</p></div>)}
+          </div>
+        </>
+      ))}
+      <div class="divider"></div>
+    </div>
+
+    <div class="actions">
+      <a id="keep" class="btn-primary md" href="/profile">KEEP SPACEX</a>
+      <p class="t-body-s nowrap">Operators, prices and terms are illustrative examples, not real offers.</p>
+    </div>
+  </main>
+  <AutoFooter />
+</Stage>
+
+<script>
+  import { operators } from '../data/operators.js';
+
+  let op = operators.find((o) => o.id === new URLSearchParams(location.search).get('op')) ?? operators[0];
+
+  function render() {
+    document.querySelectorAll<HTMLElement>('[data-col]').forEach((c) => c.classList.toggle('on', c.dataset.col === op.id));
+    const keep = document.getElementById('keep') as HTMLAnchorElement;
+    keep.textContent = `KEEP ${op.name.toUpperCase()}`;
+    keep.href = `/profile?op=${op.id}`;
+    (document.getElementById('back-choose') as HTMLAnchorElement).href = `/choose?op=${op.id}`;
+    document.querySelector<HTMLAnchorElement>('header a.back')!.href = `/choose?op=${op.id}`;
+    history.replaceState(null, '', `?op=${op.id}`);
+  }
+
+  document.querySelectorAll<HTMLElement>('.pick').forEach((b) =>
+    b.addEventListener('click', () => { op = operators.find((o) => o.id === b.dataset.pick)!; render(); }));
+  render();
+</script>
+
+<style>
+  .content { display: flex; flex-direction: column; gap: 40px; padding: 56px 80px 80px; height: 1025px; }
+  .heading { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .muted { color: var(--orbit-color-text-secondary); }
+  .table { display: flex; flex-direction: column; }
+  .row { display: flex; align-items: stretch; }
+  .row.head { padding-bottom: 24px; }
+  .label { width: 220px; flex-shrink: 0; padding: 20px 0; }
+  .cell { flex: 1 0 0; min-width: 1px; padding: 20px; }
+  .cell .t-body-s { color: var(--orbit-color-text-primary); }
+  .cell.on:not(.head-cell) { background: #f5983b0f; }
+  .head-cell { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; background: var(--orbit-color-bg-alt); border: 1px solid var(--orbit-color-line); border-radius: var(--orbit-radius-2); white-space: nowrap; }
+  .head-cell.on { background: #f5983b1f; border-color: var(--orbit-color-accent); }
+  .selected-mark { color: var(--orbit-color-accent-soft); display: none; }
+  .head-cell.on .selected-mark { display: block; }
+  .head-cell.on .pick { display: none; }
+  .actions { display: flex; gap: 24px; align-items: center; }
+</style>

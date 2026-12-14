@@ -1,0 +1,49 @@
+---
+// ORBITA · Eligibility result · V2 (Figma 892:840)
+import FlowFrame from '../../components/FlowFrame.astro';
+const reqs = [
+  ['Age requirement', 'Meets the initial age requirement.'],
+  ['Medical readiness', 'Clinical review required before mission confirmation.'],
+  ['Training availability', 'Preparation availability has been recorded.'],
+];
+const next = ['Eligibility completed', 'Define funding path', 'Receive preparation roadmap'];
+---
+<FlowFrame title="Ready for the next step" back="/eligibility">
+  <p class="f-eyebrow" style="left:0;top:36px">ELIGIBILITY REVIEW</p>
+  <h1 class="abs f-h1" style="left:0;top:62px;width:680px">Ready for the next step.</h1>
+  <p class="f-lead" style="left:0;top:122px;width:710px">Your initial responses meet the requirements to continue planning this mission.</p>
+  <p class="f-step" style="left:0;top:186px">STEP 2 COMPLETE</p>
+  <div class="progress"><i style="width:180px"></i></div>
+
+  <h2 class="abs f-h2" style="left:0;top:246px">Your initial review</h2>
+  <p class="f-sub" style="left:0;top:278px;width:620px">A clear summary of what is complete before the next planning stage.</p>
+  {reqs.map(([title, sub], i) => (
+    <div class="box" style={`left:0;top:${320 + i * 96}px;width:720px;height:76px`}>
+      <p style="left:20px;top:15px;font-size:15px;font-weight:600;line-height:18px">{title}</p>
+      <p style="left:20px;top:39px;font-size:12px;line-height:15px;color:#a8a8a8">{sub}</p>
+      <span class="badge">✓ REVIEWED</span>
+    </div>
+  ))}
+  <a class="f-action" href="/funding" style="left:0;top:622px;width:240px">CONTINUE TO FUNDING</a>
+  <p class="f-note" style="left:0;top:692px;width:600px">You can still update your responses before the final medical review.</p>
+
+  <div class="box side"></div>
+  <h2 class="abs f-side-title" style="left:856px;top:78px;color:var(--orbit-color-accent)">Pre-approved</h2>
+  <p class="f-side-sub" style="left:856px;top:118px;width:392px">Your profile can now move to financial planning.</p>
+  <div class="box-dark" style="left:856px;top:144px;width:392px;height:124px"></div>
+  <p style="left:856px;top:181px;width:392px;text-align:center;font-size:16px;font-weight:700;line-height:19px">Initial review passed</p>
+  <p style="left:876px;top:212px;width:352px;text-align:center;font-size:12px;line-height:16px;color:#a8a8a8">This is an orientation, not a final medical clearance.</p>
+  <p style="left:856px;top:314px;font-size:16px;font-weight:700;line-height:19px">What happens next</p>
+  {next.map((t, i) => (
+    <>
+      <p style={`left:856px;top:${354 + i * 38}px;font-size:12px;font-weight:600;line-height:13px;color:var(--orbit-color-accent)`}>0{i + 1}</p>
+      <p style={`left:892px;top:${352 + i * 38}px;font-size:13px;line-height:16px`}>{t}</p>
+    </>
+  ))}
+  <div class="box-dark" style="left:856px;top:504px;width:392px;height:62px"></div>
+  <p class="f-note" style="left:872px;top:525px;width:350px">Final eligibility depends on medical and mission-specific verification.</p>
+</FlowFrame>
+
+<style>
+  .badge { position: absolute; left: 591px; top: 19px; width: 100px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--orbit-color-accent); border-radius: 2px; font-size: 11px; font-weight: 600; color: #090909; }
+</style>

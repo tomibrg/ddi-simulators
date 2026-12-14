@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="280" height="262" viewBox="0 0 280 262" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Roadmap / Planet">
+<g id="Glow" opacity="0.35" filter="url(#filter0_f_0_204)">
+<circle cx="140" cy="131" r="75" fill="#F5983B"/>
+</g>
+<path id="Ring back" opacity="0.5" d="M19.8423 165.455C18.7202 161.541 20.717 156.775 25.7188 151.428C30.7206 146.081 38.6294 140.258 48.9936 134.292C59.3578 128.325 71.9745 122.332 86.1233 116.654C100.272 110.977 115.676 105.726 131.455 101.201C147.235 96.6762 163.08 92.9667 178.088 90.284C193.096 87.6013 206.971 85.998 218.922 85.5657C230.873 85.1334 240.666 85.8805 247.741 87.7644C254.817 89.6483 259.036 92.6321 260.158 96.5453L240.932 102.058C239.99 98.7709 236.446 96.2646 230.503 94.6821C224.56 93.0996 216.334 92.4721 206.295 92.8352C196.256 93.1983 184.6 94.5451 171.994 96.7985C159.388 99.052 146.077 102.168 132.822 105.969C119.568 109.769 106.629 114.18 94.7436 118.95C82.8586 123.719 72.2606 128.753 63.5546 133.765C54.8487 138.777 48.2053 143.668 44.0038 148.16C39.8023 152.651 38.1249 156.655 39.0675 159.942L19.8423 165.455Z" fill="#F5983B"/>
+<circle id="Sphere" cx="140" cy="131" r="67.5" fill="url(#paint0_radial_0_204)" stroke="#F5983B"/>
+<circle id="Rim light" cx="140" cy="131" r="68" fill="url(#paint1_radial_0_204)"/>
+<ellipse id="Band" cx="140" cy="119" rx="50" ry="4" fill="#FFF7ED" fill-opacity="0.06"/>
+<ellipse id="Band_2" cx="138" cy="147" rx="40" ry="2.5" fill="#FFF7ED" fill-opacity="0.06"/>
+<path id="Ring front" d="M260.158 96.5453C261.28 100.459 259.283 105.225 254.281 110.572C249.279 115.919 241.371 121.742 231.006 127.708C220.642 133.675 208.025 139.668 193.877 145.346C179.728 151.023 164.324 156.274 148.545 160.799C132.765 165.324 116.92 169.033 101.912 171.716C86.9043 174.399 73.0288 176.002 61.0777 176.434C49.1266 176.867 39.3339 176.119 32.2587 174.236C25.1835 172.352 20.9644 169.368 19.8423 165.455L39.0675 159.942C40.0101 163.229 43.5541 165.735 49.4973 167.318C55.4405 168.9 63.6663 169.528 73.7053 169.165C83.7442 168.802 95.3996 167.455 108.006 165.201C120.612 162.948 133.923 159.832 147.178 156.031C160.432 152.231 173.371 147.82 185.256 143.05C197.141 138.281 207.739 133.247 216.445 128.235C225.151 123.223 231.795 118.332 235.996 113.84C240.198 109.349 241.875 105.345 240.932 102.058L260.158 96.5453Z" fill="#F5983B"/>
+</g>
+<defs>
+<filter id="filter0_f_0_204" x="9" y="0" width="262" height="262" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="28" result="effect1_foregroundBlur_0_204"/>
+</filter>
+<radialGradient id="paint0_radial_0_204" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(115.52 103.8) scale(94.4444)">
+<stop stop-color="#5A5A5A"/>
+<stop offset="0.45" stop-color="#252525"/>
+<stop offset="0.85" stop-color="#0D0D0D"/>
+<stop offset="1" stop-color="#050505"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_204" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(188.96 177.24) scale(61.8182)">
+<stop stop-color="#F5983B" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#F5983B" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
